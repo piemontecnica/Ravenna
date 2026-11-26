@@ -1,32 +1,950 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Borgo Stecchi · Dashboard cantiere</title><style>
-:root{--navy:#053463;--blue:#1265bd;--bright:#1e90ff;--pale:#c3e0ff;--ink:#494949;--line:#dfe5ec;--bg:#f3f6fa}*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;color:var(--ink);background:var(--bg)}button,select,input{font:inherit}button{cursor:pointer}.sidebar{position:fixed;inset:0 auto 0 0;width:225px;background:var(--navy);color:white;padding:30px 20px;display:flex;flex-direction:column}.brand{font-size:22px;font-weight:bold}.brand small{display:block;font-size:10px;font-weight:normal;letter-spacing:2px;margin-top:9px;color:var(--pale)}nav{margin-top:45px;display:grid;gap:7px}nav button{text-align:left;border:0;background:none;color:#c9daed;padding:13px 12px;border-radius:4px}nav button.active,nav button:hover{background:#ffffff18;color:white;box-shadow:inset 3px 0 var(--bright)}.sidebottom{margin-top:auto;color:#b8cee5;font-size:11px;line-height:1.8}.main{margin-left:225px;padding:28px 36px;max-width:1800px}.top,.heading{display:flex;align-items:center;justify-content:space-between;gap:16px}.eyebrow{color:var(--blue);letter-spacing:1.5px;font-size:10px;font-weight:bold;text-transform:uppercase}h1{font-size:29px;color:var(--navy);margin:8px 0}h2{font-size:17px;color:var(--navy);margin:0}h3{font-size:14px;color:var(--navy)}p{line-height:1.6}.muted{color:#778392;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;color:var(--navy);padding:10px 12px;border-radius:4px;text-decoration:none}.primary{background:var(--blue);color:white;border-color:var(--blue)}.demo{background:#e7f1fd;border-left:3px solid var(--bright);padding:10px 14px;margin:22px 0 18px;font-size:12px;line-height:1.5}.filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:22px}.filters label{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#67778a;display:grid;gap:6px}.filters select{min-width:155px;border:1px solid var(--line);border-radius:4px;background:white;padding:10px;color:var(--navy)}.sync{margin-left:auto;font-size:11px;line-height:1.7;text-align:right}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.card{background:white;border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0}.kpi{border-left:3px solid var(--blue)}.label{font-size:10px;letter-spacing:.6px;text-transform:uppercase}.value{font-size:34px;color:var(--navy);font-weight:bold;margin:12px 0 6px}.value small{font-size:17px}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-bottom:20px}.heading{margin-bottom:18px}.badge{font-size:10px;background:#eaf5f0;color:#217565;border-radius:20px;padding:6px 10px;white-space:nowrap}.blue{background:#edf5fd;color:var(--blue)}svg{max-width:100%;height:auto}svg text{font-family:Arial,sans-serif}.legend{display:flex;gap:20px;font-size:11px;margin-top:10px}.legend i{display:inline-block;width:15px;height:4px;background:var(--blue);vertical-align:middle;margin-right:5px}.section{display:none}.section.active{display:block}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th{font-size:10px;text-transform:uppercase;color:#718197;padding:12px 10px;background:#f5f8fb;white-space:nowrap}td{padding:14px 10px;border-bottom:1px solid #edf0f4;line-height:1.4}td b{color:var(--navy)}.bar{height:5px;background:#e9eef4;margin-top:6px;width:90px;border-radius:4px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue)}.event{display:grid;grid-template-columns:48px 1fr;gap:13px;margin-bottom:18px}.date{background:#edf5fd;text-align:center;padding:8px 3px;color:var(--blue);font-size:11px;border-radius:4px}.date strong{display:block;font-size:21px}.event b{font-size:12px;color:var(--navy)}.event p{font-size:11px;margin:4px 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.resource{border-top:3px solid var(--blue)}.resource .num{font-size:28px;color:var(--navy);font-weight:bold}.empty{padding:30px;color:#738298;text-align:center}.photo{aspect-ratio:16/10;background:#edf3f9;border:1px dashed #aebfd0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#677c91;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.doc{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.doc p{margin:4px 0;font-size:11px}.footer{font-size:10px;color:#7e8a98;margin:24px 0;line-height:1.7}.notice{font-size:12px;background:#f4f8fd;border-left:3px solid var(--blue);padding:12px;line-height:1.6}dialog{border:0;border-radius:8px;max-width:650px;width:calc(100% - 30px);padding:28px;color:var(--ink);box-shadow:0 20px 80px #05346340}dialog::backdrop{background:#05346366}dialog input{width:100%;padding:11px;border:1px solid var(--line);margin:7px 0 16px}.close{float:right;border:0;background:none;color:var(--navy);font-size:22px}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #1e90ff;outline-offset:3px}.mapzone{cursor:pointer}.mapzone:hover{opacity:.8}@media(max-width:1100px){.sidebar{width:190px;padding:24px 12px}.main{margin-left:190px;padding:24px}.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.sidebar{position:relative;width:100%;padding:15px}.brand{font-size:18px}.brand small,.sidebottom{display:none}nav{margin-top:14px;display:flex;overflow:auto}nav button{padding:10px;white-space:nowrap;font-size:12px}.main{margin:0;padding:20px 14px}.top{align-items:start;flex-direction:column}h1{font-size:25px}.kpis{gap:10px}.card{padding:15px}.value{font-size:28px}.cards{grid-template-columns:1fr}.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.filters label{min-width:0}.filters select{min-width:0;width:100%}.sync{grid-column:1/-1;width:100%;text-align:left}.heading{align-items:start}}@media print{.sidebar,.filters,.actions,.btn,.demo{display:none!important}.main{margin:0;padding:0}.section{display:block!important}.card{break-inside:avoid}.kpis{grid-template-columns:repeat(4,1fr)}body{background:white}.grid{grid-template-columns:1fr 1fr}}
-</style></head><body><aside class="sidebar"><div class="brand">BORGO STECCHI<small>CONTROLLO DI COMMESSA</small></div><nav aria-label="Navigazione"><button class="active" data-page="overview">01 · Quadro generale</button><button data-page="works">02 · Lavorazioni</button><button data-page="resources">03 · Personale e squadre</button><button data-page="equipment">04 · Mezzi e attrezzature</button><button data-page="documents">05 · Documenti e foto</button></nav><div class="sidebottom"><b>SP253R · A14dir</b><br>Interconnessione di Borgo Stecchi<br><br>Direzione Lavori e Committenza</div></aside><main class="main"><header class="top"><div><div class="eyebrow">Provincia di Ravenna · OT2</div><h1>Il cantiere, in un colpo d’occhio.</h1><div class="muted">Interconnessione A14dir / SP253R San Vitale</div></div><div class="actions"><button class="btn" id="settings">Collega dati</button><button class="btn" id="export">Esporta CSV</button><button class="btn primary" id="print">Stampa report</button></div></header><div class="demo" id="demobanner"><b>SCENARIO DIMOSTRATIVO</b> · Dati esemplificativi al 12 aprile 2028, non consuntivi di cantiere. Avanzamento in anticipo sul programma. Per il tempo reale collegare una fonte autorizzata.</div><div class="filters"><label>Periodo<select id="period"><option value="all">Intera commessa</option><option value="month">Mese corrente</option><option value="week">Ultimi 7 giorni</option></select></label><label>Area<select id="area"><option value="all">Tutte le aree</option><option>Nord</option><option>Sud</option><option>Trasversale</option></select></label><label>Lavorazione<select id="type"><option value="all">Tutte le lavorazioni</option><option>Terre e rilevati</option><option>Strutture</option><option>Pavimentazioni</option><option>Idraulica</option><option>Impianti</option><option>Allestimenti</option></select></label><button class="btn" id="reset">Azzera filtri</button><div class="sync"><span id="connection">Dati dimostrativi · nessun collegamento live</span><br><span id="updated"></span></div></div>
-<section class="section active" id="overview"><div class="kpis" id="kpis"></div><div class="grid"><article class="card"><div class="heading"><h2>Avanzamento per lavorazione</h2><span class="badge" id="ahead"></span></div><div id="chart"></div><div class="legend"><span><i></i>Realizzato</span><span><i style="background:#b2b2b2"></i>Pianificato</span></div><p class="muted">Media ponderata sulle lavorazioni selezionate. Pesi convenzionali nello scenario dimostrativo.</p></article><article class="card"><div class="heading"><h2>Fronti operativi</h2><span class="badge blue">Schema indicativo</span></div><svg viewBox="0 0 520 235" role="img" aria-label="Schema indicativo Nord e Sud, non planimetria di progetto"><rect width="520" height="235" fill="#f4f8fc"/><path d="M0 120H520" stroke="#d3dce6" stroke-width="40"/><path d="M0 120H520" stroke="white" stroke-width="2" stroke-dasharray="10 8"/><path d="M260 0V235" stroke="#bccbd9" stroke-width="26"/><path d="M260 0V235" stroke="white" stroke-width="2" stroke-dasharray="8 6"/><g class="mapzone" data-zone="Nord" tabindex="0" role="button" aria-label="Filtra Nord"><rect x="42" y="23" width="175" height="64" rx="5" fill="#1265bd"/><text x="57" y="48" fill="white" font-size="15" font-weight="bold">FRONTE NORD</text><text x="57" y="68" fill="white" font-size="11">Seleziona per filtrare le attività</text></g><g class="mapzone" data-zone="Sud" tabindex="0" role="button" aria-label="Filtra Sud"><rect x="303" y="153" width="175" height="64" rx="5" fill="#053463"/><text x="318" y="177" fill="white" font-size="15" font-weight="bold">FRONTE SUD</text><text x="318" y="198" fill="white" font-size="11">Seleziona per filtrare le attività</text></g><text x="15" y="125" fill="#053463" font-size="12">SP253R</text><text x="282" y="30" fill="#053463" font-size="12">A14dir</text></svg><p class="muted">Posizioni illustrative. Per accessi e viabilità consultare gli elaborati approvati.</p></article></div><div class="grid"><article class="card"><div class="heading"><h2>Attività in corso</h2><button class="btn" data-page="works">Tutte le attività →</button></div><div id="shortworks"></div></article><article class="card"><div class="heading"><h2>Prossimi appuntamenti</h2><span class="badge blue">Programma condiviso</span></div><div id="milestones"></div></article></div></section>
-<section class="section" id="works"><article class="card"><div class="heading"><h2>Pianificazione e produzione</h2></div><div id="worktable"></div></article><div class="grid" style="margin-top:20px"><article class="card"><h2>Comunicazioni operative</h2><div class="doc"><div><b>Programma operativo condiviso</b><p>Scenario demo: programma delle prossime quattro settimane disponibile per il riesame.</p></div></div></article><article class="card"><h2>Criterio di lettura</h2><p>Il confronto tra pianificato e realizzato è espresso in punti percentuali. I filtri di periodo selezionano le lavorazioni attive nell’intervallo.</p><p>Presenze, mezzi e squadre sono una fotografia alla data dei dati, non un registro storico.</p></article></div></section>
-<section class="section" id="resources"><div class="kpis" id="peoplekpis"></div><div class="heading"><h2>Squadre operative</h2><span class="muted">Presenze dimostrative, da validare</span></div><div class="cards" id="teams"></div></section><section class="section" id="equipment"><article class="card"><div class="heading"><h2>Mezzi e attrezzature</h2><span class="badge blue" id="equipmentcount"></span></div><div id="equipmenttable"></div></article></section>
-<section class="section" id="documents"><div class="grid"><article class="card"><div class="heading"><h2>Documenti di commessa</h2></div><div id="doclist"></div></article><article class="card"><h2>Documentazione condivisa</h2><p><b>DALUX</b> · Elaborati, revisioni, verbali e coordinamento con DL, CSE, RUP e SA.</p><p><b>Vittoria RMS</b> · Adempimenti, controlli e documentazione di sicurezza e ambiente.</p><div class="notice">Le voci dimostrative non sono elaborati approvati. Gli accessi alle piattaforme devono essere autorizzati dalla commessa.</div></article></div><div class="heading"><h2>Diario fotografico</h2><button class="btn" id="addphotos">Aggiungi foto locali</button><input type="file" id="photosinput" accept="image/*" multiple hidden></div><div class="cards" id="photos"></div></section><footer class="footer">RTI · Di Vincenzo Dino &amp; C. SpA / CONSCOOP · Acmar S.c.p.A. / Polo Autotrasporti Soc. Coop<br>Monitoraggio di commessa · Borgo Stecchi</footer></main>
-<dialog id="config"><button class="close" aria-label="Chiudi">×</button><h2>Fonte dei dati</h2><p>Questo HTML funziona offline con lo scenario dimostrativo. Per il monitoraggio remoto collega un servizio dati della commessa e pubblica la pagina in un’area protetta.</p><label>Indirizzo HTTPS del servizio JSON<input id="endpoint" placeholder="https://…/cantiere.json" type="url"></label><p class="muted">Aggiornamento ogni 30 secondi. Il servizio deve consentire CORS e fornire il formato del modello scaricabile. Non inserire credenziali o dati sanitari nel file.</p><div class="actions"><button class="btn primary" id="connect">Collega</button><button class="btn" id="demo">Ripristina demo</button><button class="btn" id="model">Modello JSON</button><button class="btn" id="importbtn">Importa JSON</button><input type="file" id="jsoninput" accept=".json,application/json" hidden></div><p id="configstatus" role="status"></p></dialog><dialog id="detail"><button class="close" aria-label="Chiudi">×</button><div id="detailcontent"></div></dialog><script>
-'use strict';
-const task=(id,name,area,type,start,end,planned,actual,weight,team)=>({id,name,area,type,start,end,planned,actual,weight,team});
-const demoData={updatedAt:'2028-04-12T17:00:00+02:00',tasks:[
-task('L01','Rampe e rilevati Nord','Nord','Terre e rilevati','2027-02-13','2027-06-02',100,100,15,'S1'),task('L02','Rampe e rilevati Sud','Sud','Terre e rilevati','2027-02-13','2027-06-02',100,100,15,'S2'),task('L03','Paratie e fondazioni speciali','Nord','Strutture','2027-04-20','2027-07-08',100,100,10,'S4'),task('L04','Ricostruzione strutturale fronte Sud','Sud','Strutture','2027-11-26','2028-03-01',100,100,12,'S5'),task('L05','Abbassamento e appoggi impalcato Sud','Sud','Strutture','2028-03-02','2028-04-14',90,98,12,'S6'),task('L06','Ripristini e riapertura fronte Sud','Sud','Allestimenti','2028-04-10','2028-04-21',10,30,6,'S10'),task('L07','Preparazione documentale fronte Nord','Nord','Strutture','2028-04-01','2028-09-30',5,15,5,'S5'),task('L08','Pavimentazione definitiva SP253R','Trasversale','Pavimentazioni','2029-04-30','2029-05-26',0,0,10,'S7'),task('L09','Vasche e drenaggi','Trasversale','Idraulica','2028-12-12','2029-01-24',0,0,10,'S8'),task('L10','Impianti e illuminazione','Trasversale','Impianti','2029-01-09','2029-02-11',0,0,5,'S9')],
-teams:[['S1','Terre e rilevati Nord','Nord','Terre e rilevati',0,'1 capo squadra · 3 specializzati · 2 comuni','Fase conclusa'],['S2','Terre e rilevati Sud','Sud','Terre e rilevati',0,'1 capo squadra · 3 specializzati · 2 comuni','Fase conclusa'],['S3','Trattamento a calce','Trasversale','Terre e rilevati',0,'1 capo squadra · 3 specializzati','A chiamata'],['S4','Paratie e fondazioni','Nord','Strutture',0,'1 capo squadra · 4 specializzati · 1 comune','Fase conclusa'],['S5','Strutture e sottopassi','Sud','Strutture',8,'1 capo squadra · 5 specializzati · 2 comuni','Presente'],['S6','Sollevamenti e appoggi','Sud','Strutture',6,'1 responsabile · 1 capo squadra · 4 specializzati','Presente'],['S7','Conglomerati bituminosi','Trasversale','Pavimentazioni',0,'1 capo squadra · 3 specializzati · 2 qualificati · 1 comune','Programmata'],['S8','Vasche e drenaggi','Trasversale','Idraulica',0,'1 capo squadra · 3 specializzati · 2 comuni','Programmata'],['S9','Impianti e illuminazione','Trasversale','Impianti',0,'1 capo squadra · 3 specializzati · 1 comune','Programmata'],['S10','Allestimenti e segnaletica','Sud','Allestimenti',4,'1 capo squadra · 2 qualificati · 1 comune','Presente']].map(([id,name,area,type,present,composition,status])=>({id,name,area,type,present,composition,status})),
-equipment:[['M01','Sistema martinetti sincronizzati','Strutture','S6','Operativo'],['M02','Autogrù','Strutture','S6','Disponibile'],['M03','Sollevatore telescopico','Strutture','S5','Operativo'],['M04','Autocarro attrezzato','Allestimenti','S10','Operativo'],['M05','Attrezzature di posa appoggi','Strutture','S6','Operativo']].map(([id,name,type,team,status])=>({id,name,area:'Sud',type,team,status})),
-milestones:[{date:'2028-04-14',title:'Completamento abbassamento Sud',area:'Sud',type:'Strutture',note:'Verifiche geometriche e registrazione dei controlli.'},{date:'2028-04-18',title:'Coordinamento riapertura fronte Sud',area:'Sud',type:'Allestimenti',note:'Condivisione delle condizioni operative con la DL.'},{date:'2028-04-21',title:'Conclusione fase di riapertura',area:'Sud',type:'Allestimenti',note:'Obiettivo del programma dimostrativo.'}],
-documents:[{id:'DOC01',name:'Programma operativo · aprile 2028',kind:'Programmazione',revision:'R02',area:'Trasversale',type:'Allestimenti',date:'2028-04-12',url:''},{id:'DOC02',name:'Controlli geometrici impalcato Sud',kind:'Controlli',revision:'R01',area:'Sud',type:'Strutture',date:'2028-04-11',url:''},{id:'DOC03',name:'Verbale coordinamento di commessa',kind:'Verbali',revision:'R00',area:'Trasversale',type:'Allestimenti',date:'2028-04-10',url:''}],photos:[]};
-let data=structuredClone(demoData),mode='demo',timer=null;const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=v=>Number(v).toLocaleString('it-IT',{maximumFractionDigits:1});const date=v=>new Date(v).toLocaleDateString('it-IT');const safeURL=v=>{try{const u=new URL(v);return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}};
-function match(x){return ($('#area').value==='all'||x.area===$('#area').value)&&($('#type').value==='all'||x.type===$('#type').value)}
-function selected(){let arr=data.tasks.filter(match);const period=$('#period').value;if(period==='all')return arr;const end=new Date(data.updatedAt),start=new Date(end);if(period==='month')start.setDate(1);else start.setDate(start.getDate()-6);return arr.filter(x=>new Date(x.start)<=end&&new Date(x.end)>=start)}
-function status(t){return t.actual>=100?'Completata':t.actual>0?'In corso':'Programmata'}function mean(a,k){const w=a.reduce((s,t)=>s+t.weight,0);return w?a.reduce((s,t)=>s+t[k]*t.weight,0)/w:0}function table(head,body){return '<div class="tablewrap"><table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'}function kpi(label,value,note){return '<article class="card kpi"><div class="label">'+label+'</div><div class="value">'+value+'</div><div class="muted">'+note+'</div></article>'}function workRows(tasks){return tasks.map(t=>'<tr><td><b>'+esc(t.name)+'</b><br><span class="muted">'+esc(t.id)+' · '+esc(t.area)+'</span></td><td>'+fmt(t.planned)+'%</td><td><b>'+fmt(t.actual)+'%</b><div class="bar"><span style="width:'+t.actual+'%"></span></div></td><td><span class="badge blue">'+status(t)+'</span></td><td>'+esc(t.team)+'</td><td>'+date(t.end)+'</td></tr>').join('')}
-function render(){const tasks=selected(),teams=data.teams.filter(match),machines=data.equipment.filter(match),a=mean(tasks,'actual'),p=mean(tasks,'planned'),diff=a-p,present=teams.reduce((s,t)=>s+t.present,0);$('#updated').textContent='Dati al '+new Date(data.updatedAt).toLocaleString('it-IT');$('#demobanner').textContent=mode==='demo'?'SCENARIO DIMOSTRATIVO · Dati esemplificativi al 12 aprile 2028, non consuntivi di cantiere. Avanzamento in anticipo sul programma. Per il tempo reale collegare una fonte autorizzata.':mode==='import'?'DATI IMPORTATI · Fotografia caricata manualmente, senza collegamento live.':'DATI COLLEGATI · Aggiornamento dalla fonte della commessa ogni 30 secondi.';$('#connection').textContent=mode==='demo'?'Dati dimostrativi · nessun collegamento live':mode==='import'?'Dati importati · aggiornamento manuale':'Collegato · verifica ogni 30 secondi';$('#kpis').innerHTML=kpi('Avanzamento realizzato',tasks.length?fmt(a)+'<small>%</small>':'—','Pianificato '+fmt(p)+'%')+kpi('Rispetto al programma',(diff>=0?'+':'')+fmt(diff)+'<small> pp</small>',diff>0?'In anticipo sul programma':diff===0?'Allineato al programma':'Scostamento nei dati ricevuti')+kpi('Personale presente',present,'Addetti delle squadre selezionate')+kpi('Squadre presenti',teams.filter(t=>t.present>0).length,'Su '+teams.length+' squadre selezionate');$('#ahead').textContent=diff>0?'In anticipo · +'+fmt(diff)+' pp':diff===0?'In linea con il programma':'Dati aggiornati';
-const points=tasks.map((t,i)=>({x:70+i*(470/Math.max(tasks.length-1,1)),t}));$('#chart').innerHTML=tasks.length?'<svg viewBox="0 0 600 235" role="img" aria-label="Pianificato e realizzato per lavorazione">'+[0,25,50,75,100].map(v=>'<line x1="55" y1="'+(195-v*1.6)+'" x2="560" y2="'+(195-v*1.6)+'" stroke="#e8edf2"/><text x="12" y="'+(199-v*1.6)+'" font-size="10" fill="#718197">'+v+'%</text>').join('')+['planned','actual'].map((k,j)=>'<polyline points="'+points.map(v=>v.x+','+(195-v.t[k]*1.6)).join(' ')+'" fill="none" stroke="'+(j?'#1265bd':'#b2b2b2')+'" stroke-width="'+(j?3:2)+'" '+(!j?'stroke-dasharray="5 4"':'')+'/>').join('')+points.map(v=>'<circle cx="'+v.x+'" cy="'+(195-v.t.actual*1.6)+'" r="4" fill="#1265bd"><title>'+esc(v.t.name)+': '+v.t.actual+'%</title></circle><text x="'+v.x+'" y="220" text-anchor="middle" font-size="10" fill="#718197">'+esc(v.t.id)+'</text>').join('')+'</svg>':'<div class="empty">Nessuna lavorazione selezionata.</div>';
-$('#worktable').innerHTML=table(['Lavorazione / area','Piano','Realizzato','Stato','Squadra','Fine prevista'],workRows(tasks));const ongoing=tasks.filter(t=>t.actual>0&&t.actual<100);$('#shortworks').innerHTML=ongoing.length?table(['Lavorazione','Piano','Realizzato','Stato','Squadra','Fine prevista'],workRows(ongoing.slice(0,3))):'<div class="empty">Nessuna attività in corso per questa selezione.</div>';$('#milestones').innerHTML=data.milestones.filter(match).map(m=>'<div class="event"><div class="date"><strong>'+new Date(m.date).getDate()+'</strong>'+new Date(m.date).toLocaleDateString('it-IT',{month:'short'})+'</div><div><b>'+esc(m.title)+'</b><p>'+esc(m.note)+'</p><span class="muted">Area '+esc(m.area)+'</span></div></div>').join('')||'<div class="empty">Nessuna scadenza selezionata.</div>';
-$('#peoplekpis').innerHTML=kpi('Presenze rilevate',present,'Alla data di aggiornamento')+kpi('Squadre presenti',teams.filter(t=>t.present>0).length,'Con personale presente')+kpi('Squadre in elenco',teams.length,'Selezione corrente')+kpi('Mezzi presenti',machines.length,'Nelle aree selezionate');$('#teams').innerHTML=teams.map(t=>'<article class="card resource"><div class="heading"><span class="eyebrow">'+esc(t.id)+' · '+esc(t.area)+'</span><span class="badge blue">'+esc(t.status)+'</span></div><h2>'+esc(t.name)+'</h2><p>'+esc(t.composition)+'</p><div class="num">'+t.present+' <span class="muted">presenti</span></div></article>').join('')||'<div class="empty">Nessuna squadra selezionata.</div>';
-$('#equipmentcount').textContent=machines.length+' unità';$('#equipmenttable').innerHTML=table(['ID','Mezzo / attrezzatura','Area','Squadra','Stato'],machines.map(m=>'<tr><td>'+esc(m.id)+'</td><td><b>'+esc(m.name)+'</b></td><td>'+esc(m.area)+'</td><td>'+esc(m.team)+'</td><td><span class="badge blue">'+esc(m.status)+'</span></td></tr>').join(''));$('#doclist').innerHTML=data.documents.filter(match).map(d=>'<div class="doc"><div><b>'+esc(d.name)+'</b><p>'+esc(d.kind)+' · '+esc(d.revision)+' · '+date(d.date)+'</p></div>'+(safeURL(d.url)?'<a class="btn" target="_blank" rel="noopener" href="'+esc(safeURL(d.url))+'">Apri</a>':'<button class="btn" data-doc="'+esc(d.id)+'">Scheda</button>')+'</div>').join('')||'<div class="empty">Nessun documento selezionato.</div>';renderPhotos()}
-function renderPhotos(){const photos=data.photos.filter(match);$('#photos').innerHTML=photos.length?photos.map(p=>'<article class="card"><div class="photo"><img loading="lazy" src="'+esc(p.localURL||safeURL(p.url))+'" alt="'+esc(p.caption)+'"></div><h3>'+esc(p.caption)+'</h3><span class="muted">'+esc(p.area)+' · '+date(p.date)+'</span></article>').join(''):['Fronte Nord','Fronte Sud','Lavorazioni e controlli'].map(x=>'<article class="card"><div class="photo"><span style="font-size:28px">▧</span><b>'+x+'</b><span>Nessuna fotografia caricata</span></div><p class="muted">Inserire foto reali, datate e riferite all’area. Le foto locali restano solo nella sessione corrente.</p></article>').join('')}
-function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id))}function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function validate(d){if(!d||!Number.isFinite(Date.parse(d.updatedAt)))throw Error('Data non valida.');for(const k of ['tasks','teams','equipment','milestones','documents','photos'])if(!Array.isArray(d[k]))throw Error('Manca la lista '+k);for(const t of d.tasks)if(!['actual','planned','weight'].every(k=>typeof t[k]==='number'&&Number.isFinite(t[k]))||t.actual<0||t.actual>100||t.planned<0||t.planned>100||t.weight<=0||!Number.isFinite(Date.parse(t.start))||!Number.isFinite(Date.parse(t.end)))throw Error('Lavorazione non valida.');for(const t of d.teams)if(!Number.isInteger(t.present)||t.present<0)throw Error('Presenze non valide.');return d}
-let polling=false;async function poll(){if(polling)return;polling=true;try{const u=$('#endpoint').value.trim();if(!u.startsWith('https://'))throw Error('Inserire un indirizzo HTTPS.');const res=await fetch(u,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error('Risposta servizio: '+res.status);data=validate(await res.json());mode='live';render();$('#configstatus').textContent='Collegamento attivo. Ultimo recupero '+new Date().toLocaleTimeString('it-IT')}catch(e){$('#configstatus').textContent='Collegamento non disponibile: '+e.message;$('#connection').textContent='Fonte non disponibile · ultimi dati conservati'}finally{polling=false}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page);const z=e.target.closest('[data-zone]');if(z){$('#area').value=z.dataset.zone;render()}const doc=e.target.closest('[data-doc]');if(doc){const d=data.documents.find(x=>x.id===doc.dataset.doc);$('#detailcontent').innerHTML='<h2>'+esc(d.name)+'</h2><p>'+esc(d.revision)+' · '+date(d.date)+'</p><div class="notice">Nessun file allegato. Collegare il documento autorizzato tramite il campo URL del registro.</div>';$('#detail').showModal()}});document.querySelectorAll('[data-zone]').forEach(z=>z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#area').value=z.dataset.zone;render()}});['period','area','type'].forEach(id=>$('#'+id).onchange=render);$('#reset').onclick=()=>{['period','area','type'].forEach(id=>$('#'+id).value='all');render()};$('#print').onclick=()=>window.print();$('#settings').onclick=()=>$('#config').showModal();document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());$('#export').onclick=()=>{const rows=[['ID','Lavorazione','Area','Pianificato %','Realizzato %','Squadra','Fine prevista'],...selected().map(t=>[t.id,t.name,t.area,t.planned,t.actual,t.team,t.end])];download('Borgo_Stecchi_avanzamento.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8')};$('#model').onclick=()=>download('Borgo_Stecchi_modello_dati.json',JSON.stringify(demoData,null,2),'application/json');$('#connect').onclick=async()=>{clearInterval(timer);await poll();if(mode==='live')timer=setInterval(poll,30000)};$('#demo').onclick=()=>{clearInterval(timer);data=structuredClone(demoData);mode='demo';$('#configstatus').textContent='Scenario dimostrativo ripristinato.';render()};$('#importbtn').onclick=()=>$('#jsoninput').click();$('#jsoninput').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const next=validate(JSON.parse(await file.text()));clearInterval(timer);data=next;mode='import';render();$('#configstatus').textContent='Importazione completata. Aggiornamento manuale.'}catch(err){$('#configstatus').textContent='Importazione non riuscita: '+err.message}};$('#addphotos').onclick=()=>$('#photosinput').click();$('#photosinput').onchange=e=>{for(const f of e.target.files){if(!f.type.startsWith('image/'))continue;data.photos.push({caption:f.name,area:$('#area').value==='all'?'Trasversale':$('#area').value,type:$('#type').value==='all'?'Allestimenti':$('#type').value,date:data.updatedAt,localURL:URL.createObjectURL(f)})}renderPhotos()};render();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borgo Stecchi · Dashboard cantiere</title>
+<style>
+/* Impostazione del file di Lorenzo: barra laterale blu, schede bianche, Arial. Contenuti: cronoprogramma unico e viabilità. */
+:root{--navy:#053463;--blue:#1265bd;--bright:#1e90ff;--pale:#c3e0ff;--ink:#494949;--line:#dfe5ec;--bg:#f3f6fa;--tint:#edf5fd;--muted:#778392;--work:#F2B705;--ok:#217565;--stop:#C3352B;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+button,select,input{font:inherit}
+button{cursor:pointer}
+.sidebar{position:fixed;inset:0 auto 0 0;width:225px;background:var(--navy);color:#fff;padding:30px 20px;display:flex;flex-direction:column;z-index:20}
+.brand{font-size:22px;font-weight:bold}
+.brand small{display:block;font-size:10px;font-weight:normal;letter-spacing:2px;margin-top:9px;color:var(--pale)}
+nav.side{margin-top:45px;display:grid;gap:7px}
+nav.side button{text-align:left;border:0;background:none;color:#c9daed;padding:12px 12px;border-radius:4px}
+nav.side button.active,nav.side button:hover{background:#ffffff18;color:#fff;box-shadow:inset 3px 0 var(--bright)}
+.sidebottom{margin-top:auto;color:#b8cee5;font-size:11px;line-height:1.8}
+.main{margin-left:225px;padding:28px 36px;max-width:1800px}
+.top,.heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.eyebrow{color:var(--blue);letter-spacing:1.5px;font-size:10px;font-weight:bold;text-transform:uppercase}
+h1{font-size:29px;color:var(--navy);margin:8px 0;line-height:1.15}
+h2{font-size:17px;color:var(--navy);margin:0;line-height:1.25}
+h3{font-size:15px;color:var(--navy);margin:0;line-height:1.3}
+p{line-height:1.6;margin:0}
+.muted{color:var(--muted);font-size:12px}
+.small{font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+.actions,.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 12px;border-radius:4px;text-decoration:none}
+.btn:hover{border-color:var(--blue)}
+.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.demo{background:#e7f1fd;border-left:3px solid var(--bright);padding:10px 14px;margin:22px 0 18px;font-size:12px;line-height:1.5}
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:14px 18px;align-items:end;margin-bottom:22px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;position:sticky;top:0;z-index:10}
+.filters label,.flabel{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#67778a;display:grid;gap:6px}
+.filters select{min-width:155px;border:1px solid var(--line);border-radius:4px;background:#fff;padding:9px;color:var(--navy)}
+.datebig{font-size:19px;font-weight:bold;color:var(--navy);text-transform:none;letter-spacing:0}
+.dbadge{font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.8px;padding:3px 8px;border-radius:20px;background:var(--work);color:#111;margin-left:8px;vertical-align:3px}
+.dbadge.real{background:#eaf5f0;color:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--blue);margin:4px 0 0}
+.jumps{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 10px;font-size:11px;white-space:nowrap;color:var(--navy)}
+.chip:hover{background:var(--tint)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0}
+.kpi{border-left:3px solid var(--blue)}
+.label{font-size:10px;letter-spacing:.6px;text-transform:uppercase}
+.value{font-size:34px;color:var(--navy);font-weight:bold;margin:12px 0 6px;line-height:1}
+.value small{font-size:17px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-bottom:20px;align-items:start}
+.grid.g2{grid-template-columns:1fr 1fr}
+.stack{display:grid;gap:20px;align-content:start}
+.heading{margin-bottom:16px}
+.badge{font-size:10px;background:#eaf5f0;color:var(--ok);border-radius:20px;padding:5px 10px;white-space:nowrap}
+.blue{background:var(--tint);color:var(--blue)}
+.badge.gray{background:#f0f2f5;color:#6b7785}
+.badge.warn{background:#fff4d1;color:#8a6200}
+.section{display:none}
+.section.active{display:block}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}
+th{font-size:10px;text-transform:uppercase;color:#718197;padding:12px 10px;background:#f5f8fb;white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid #edf0f4;line-height:1.4;vertical-align:top}
+td b{color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.resource{border-top:3px solid var(--blue)}
+.resource.off{border-top-color:#c7d0da}
+.resource .num{font-size:28px;color:var(--navy);font-weight:bold}
+.resource ul{margin:8px 0 0;padding-left:16px;font-size:12px;line-height:1.5}
+.empty{padding:30px;color:#738298;text-align:center}
+.photo{aspect-ratio:16/10;background:#edf3f9;border:1px dashed #aebfd0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#677c91;overflow:hidden;margin-bottom:10px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.doc{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.doc p{margin:4px 0 0;font-size:11px}
+.footer{font-size:10px;color:#7e8a98;margin:24px 0;line-height:1.7}
+.notice{font-size:12px;background:#f4f8fd;border-left:3px solid var(--blue);padding:12px;line-height:1.6;margin-top:12px}
+dialog{border:0;border-radius:8px;max-width:650px;width:calc(100% - 30px);padding:28px;color:var(--ink);box-shadow:0 20px 80px #05346340}
+dialog::backdrop{background:#05346366}
+.close{float:right;border:0;background:none;color:var(--navy);font-size:22px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
 
+/* avviso */
+.alert{display:flex;gap:12px;align-items:flex-start;border-radius:6px;padding:12px 14px;background:var(--work);color:#111;margin-bottom:20px;font-size:13px}
+.alert b{display:block;font-size:15px;margin-bottom:2px}
+.alert .tri{flex:none;width:30px;height:27px}
+
+/* lavori in corso */
+.now{border-left:4px solid var(--bright)}
+.now.a14{border-left-color:var(--navy)}
+.forU{margin-top:12px;background:var(--tint);border-radius:4px;padding:9px 12px;font-size:12px;line-height:1.55}
+.pbar{height:6px;border-radius:4px;background:#e9eef4;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;background:var(--blue)}
+.barlab{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.runlist{display:grid;gap:12px;margin-top:14px}
+.runlist .rg{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:bold}
+.runlist .rn{font-weight:bold;color:var(--navy);font-size:13px;line-height:1.3;display:block;margin-top:2px}
+
+/* viabilità */
+.status{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+.st{border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:3px;border-top:4px solid var(--ok)}
+.st.warn{border-top-color:var(--work)}
+.st.stop{border-top-color:var(--stop)}
+.st .k{font-size:10px;color:var(--muted);font-weight:bold;text-transform:uppercase;letter-spacing:.6px}
+.st .v{font-size:15px;font-weight:bold;color:var(--navy);line-height:1.25}
+.st .n{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* prossimi cambi */
+.events{list-style:none;margin:0;padding:0}
+.events li{display:grid;grid-template-columns:48px 1fr;gap:13px;padding:12px 0;border-top:1px solid var(--line)}
+.events li:first-child{border-top:0;padding-top:0}
+.cal{background:var(--tint);text-align:center;padding:7px 3px;color:var(--blue);font-size:11px;border-radius:4px;align-self:start;line-height:1.2}
+.cal strong{display:block;font-size:21px}
+.cal span{display:block;font-size:9px;color:var(--muted)}
+.events .when{font-size:11px;color:var(--blue);font-weight:bold}
+.events .t{font-size:13px;color:var(--navy);font-weight:bold;line-height:1.35}
+.events .d{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+.tag{font-size:9px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:20px;margin-left:6px;vertical-align:1px;white-space:nowrap;background:var(--tint);color:var(--blue)}
+.tag.a14{background:#1E7A3C;color:#fff}
+.tag.night{background:#1B2433;color:#fff}
+.nightline{margin-top:7px;display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:bold;background:#1B2433;color:#fff;border-radius:4px;padding:4px 8px;line-height:1.35}
+
+/* avanzamento */
+.timeline{position:relative;height:34px;margin-top:10px}
+.timeline .track{position:absolute;left:0;right:0;top:10px;height:10px;border-radius:5px;background:#e9eef4;overflow:hidden}
+.timeline .fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue)}
+.timeline .cl{position:absolute;top:10px;height:10px;background:var(--navy);opacity:.35}
+.timeline .yr{position:absolute;top:23px;font-size:10px;color:var(--muted)}
+.kcount{display:flex;gap:22px;flex-wrap:wrap;margin-top:8px}
+.kcount div{display:grid}
+.kcount b{font-size:24px;color:var(--navy);line-height:1.1}
+.kcount span{font-size:11px;color:var(--muted)}
+
+/* gantt */
+.gantt{overflow-x:auto}
+.gwrap{position:relative}
+.grow{display:grid;grid-template-columns:200px 1fr;align-items:center;min-height:32px;border-top:1px solid #edf0f4}
+.grow.head{border-top:0;min-height:0}
+.grow .lab{font-size:12px;padding-right:10px;line-height:1.25}
+.grow .lab b{color:var(--blue);margin-right:4px}
+.trk{position:relative;height:32px}
+.trk .gb{position:absolute;top:11px;height:10px;border-radius:2px;background:var(--bright)}
+.trk .gb.cl{background:var(--navy)}
+.trk .gb.done{opacity:.4}
+.mhead{position:relative;height:36px}
+.mhead span{position:absolute;font-size:10px;color:var(--muted);transform:translateX(2px)}
+.mhead .y{top:0;font-weight:bold;color:var(--navy)}
+.mhead .m{top:18px}
+.vlines{position:absolute;inset:0;pointer-events:none}
+.vlines i{position:absolute;top:0;bottom:0;width:1px;background:#edf0f4}
+.gnow{position:absolute;top:36px;bottom:0;width:2px;background:var(--stop);pointer-events:none}
+.tg{--lw:280px}
+.tg .ginner{min-width:1000px}
+.tg .grow{grid-template-columns:var(--lw) 1fr;min-height:30px}
+.tg .lab{position:sticky;left:0;z-index:2;background:#fff;display:flex;align-items:center;gap:4px;align-self:stretch;padding:3px 8px 3px calc(var(--d,0) * 14px);font-size:12px;border-right:1px solid var(--line)}
+.tg .grow.run{background:#f2f8ff}
+.tg .grow.run .lab{background:var(--tint)}
+.tg .grow.g0 .lab{font-size:13px;font-weight:bold;color:var(--navy)}
+.tg .grow.g0{border-top:2px solid var(--line)}
+.tg .grow.g1 .lab{font-weight:bold;color:var(--navy)}
+.tg .grow.leaf .lab{color:#6b7785}
+.tg .grow.leaf.run .lab{color:var(--navy);font-weight:bold}
+.tog{flex:none;width:20px;height:20px;border:0;background:transparent;border-radius:4px;display:grid;place-items:center;color:var(--blue);padding:0}
+.tog:hover{background:var(--tint)}
+.tog svg{transition:transform .15s}
+.tog[aria-expanded="true"] svg{transform:rotate(90deg)}
+.tg .sp{flex:none;width:20px}
+.tg .trk{height:30px}
+.tg .gb{top:10px;height:10px}
+.tg .gb.sum{top:12px;height:6px;background:#9aa6b4;border-radius:2px}
+.tg .gb.sum.cl{background:var(--navy);opacity:.75}
+.tg .gb.lf{background:var(--bright)}
+.tg .gb.lf.cl{background:var(--navy)}
+.tg .gb.lf.sh{background:transparent;border:1.5px dashed var(--blue)}
+.tg .gb.done{opacity:.35}
+.tg .gb.ms{width:11px!important;height:11px;top:9px;transform:translateX(-5px) rotate(45deg);border-radius:2px;background:var(--stop)}
+.tg .gnow{left:calc(var(--lw) + (100% - var(--lw)) * var(--f));z-index:1}
+.gst{font-size:10px;font-weight:bold;margin-left:6px;color:var(--blue)}
+.gst.ok{color:var(--ok)}
+.gtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0}
+.gleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--muted)}
+.gleg span{display:inline-flex;align-items:center;gap:6px}
+.gleg i{display:inline-block;width:18px;height:7px;border-radius:2px}
+
+/* monitoraggio ambientale */
+.envchart{position:relative}
+.envchart svg{display:block;width:100%;height:auto}
+.envchart .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 20px #05346322;padding:8px 10px;font-size:11px;line-height:1.5;min-width:150px;display:none;z-index:3}
+.envchart .tip b{color:var(--navy)}
+.envleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--muted);margin-top:8px}
+.envleg span{display:inline-flex;align-items:center;gap:6px}
+.envleg i{display:inline-block;width:18px;height:3px;border-radius:2px}
+.envleg i.dash{height:0;border-top:2px dashed}
+.stpill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:bold;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.stpill.ok{background:#eaf5f0;color:var(--ok)}
+.stpill.att{background:#fff4d1;color:#8a6200}
+.stpill.all{background:#fdecea;color:var(--stop)}
+.envst{display:grid;grid-template-columns:1fr;gap:20px}
+.envst .meas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.envst .meas div{border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.envst .meas b{display:block;font-size:22px;color:var(--navy);line-height:1.1}
+.envst .meas span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.envst .meas span.u{text-transform:none;letter-spacing:0;font-size:11px}
+@media(max-width:1100px){.envst{grid-template-columns:1fr}}
+@media(max-width:700px){.envst .meas{grid-template-columns:1fr 1fr}}
+
+/* fasi e chiusure */
+.plist{display:grid;gap:8px;margin-top:20px}
+details.ph{background:#fff;border:1px solid var(--line);border-radius:6px}
+details.ph summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center}
+details.ph summary::-webkit-details-marker{display:none}
+.pn{font-weight:bold;font-size:16px;width:40px;height:40px;border-radius:4px;display:grid;place-items:center;background:var(--tint);color:var(--blue)}
+.pn.cl{background:var(--navy);color:#fff;font-size:11px}
+.ph .pt{font-weight:bold;color:var(--navy);line-height:1.3}
+.ph .pd{font-size:11px;color:var(--muted)}
+.ph .body{padding:0 16px 16px 72px;display:grid;gap:8px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px;background:#fff}
+.seg button{border:0;background:transparent;padding:10px 14px;color:var(--navy)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kv > div{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:10px 12px}
+.kv .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.kv .v{font-size:16px;font-weight:bold;color:var(--navy);margin-top:4px}
+.ilist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}
+.ilist li{display:grid;gap:2px;padding-left:12px;border-left:3px solid var(--pale);font-size:13px}
+.ilist b{color:var(--navy)}
+
+@media(max-width:1100px){.sidebar{width:190px;padding:24px 12px}.main{margin-left:190px;padding:24px}.kpis{grid-template-columns:repeat(2,1fr)}.grid,.grid.g2{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.kv{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sidebar{position:relative;width:100%;padding:15px}.brand{font-size:18px}.brand small,.sidebottom{display:none}nav.side{margin-top:14px;display:flex;overflow:auto}nav.side button{padding:10px;white-space:nowrap;font-size:12px}.main{margin:0;padding:20px 14px}.top{align-items:start;flex-direction:column}h1{font-size:25px}.kpis{gap:10px}.card{padding:15px}.value{font-size:28px}.cards{grid-template-columns:1fr}.filters{grid-template-columns:1fr;position:static}.filters select{min-width:0;width:100%}.status{grid-template-columns:1fr}.tg{--lw:165px}.ph .body{padding-left:16px}.heading{align-items:start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">BORGO STECCHI<small>CONTROLLO DI COMMESSA</small></div>
+  <nav class="side" aria-label="Navigazione">
+    <button type="button" class="active" data-page="overview">01 · Quadro generale</button>
+    <button type="button" data-page="fasi">02 · Fasi sulla SP 253R</button>
+    <button type="button" data-page="chiusure">03 · Chiusure A14</button>
+    <button type="button" data-page="resources">04 · Personale e squadre</button>
+    <button type="button" data-page="equipment">05 · Mezzi e attrezzature</button>
+    <button type="button" data-page="documents">06 · Documenti e foto</button>
+    <button type="button" data-page="ambiente">07 · Monitoraggio ambientale</button>
+    <button type="button" data-page="info">08 · Informazioni utenti</button>
+  </nav>
+  <div class="sidebottom"><b>SP253R · A14dir</b><br>Interconnessione di Borgo Stecchi<br><br>Direzione Lavori e Committenza</div>
+</aside>
+
+<main class="main">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Provincia di Ravenna · OT2</div>
+      <h1>Il cantiere, in un colpo d’occhio.</h1>
+      <div class="muted">Interconnessione A14dir / SP253R San Vitale</div>
+    </div>
+  </header>
+  <div class="demo" id="demobanner"></div>
+
+  <div class="filters">
+    <div class="flabel">Data indicata
+      <span><span class="datebig num" id="dateLabel">–</span><span class="dbadge" id="dateBadge">Data simulata</span></span>
+      <input type="range" id="slider" min="0" max="100" step="1" aria-label="Data indicata">
+    </div>
+    <label>Area<select id="area"><option value="all">Tutte le aree</option><option>Nord</option><option>Sud</option><option>Trasversale</option></select></label>
+    <div class="ctrls">
+      <button class="btn" id="bPrev" type="button" aria-label="Indietro di una settimana">− 7 g</button>
+      <button class="btn" id="bNext" type="button" aria-label="Avanti di una settimana">+ 7 g</button>
+      <button class="btn primary" id="bPlay" type="button">Riproduci</button>
+      <button class="btn" id="bToday" type="button">Oggi</button>
+    </div>
+    <div class="jumps" id="jumps"></div>
+  </div>
+
+  <!-- QUADRO GENERALE -->
+  <section class="section active" id="overview">
+    <div id="alertBox"></div>
+    <div class="kpis" id="kpis"></div>
+    <article class="card" style="margin-bottom:20px">
+      <div class="heading" style="margin-bottom:0"><div><div class="eyebrow">Cronoprogramma dei lavori · 2026–2029</div><h2 style="margin-top:6px">Dove siamo al <span id="gDate" class="num">–</span></h2></div></div>
+      <div class="gtools">
+        <div class="gleg">
+          <span><i style="background:var(--bright)"></i>lavorazione</span>
+          <span><i style="background:var(--navy)"></i>a carreggiata A14 chiusa</span>
+          <span><i style="border:1.5px dashed var(--blue)"></i>senza chiusura</span>
+          <span><i style="background:var(--stop);width:2px;height:14px"></i>data indicata</span>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" id="gRun">Apri le lavorazioni in corso</button>
+          <button class="btn" type="button" id="gAll">Apri tutto</button>
+          <button class="btn" type="button" id="gNone">Chiudi tutto</button>
+        </div>
+      </div>
+      <div class="gantt tg" id="mainScroll"><div class="ginner gwrap" id="mainGantt"></div></div>
+    </article>
+    <div class="grid">
+      <div class="stack" id="nowBox"></div>
+      <div class="stack">
+        <article class="card">
+          <div class="heading"><h2 id="cfgName">–</h2><span class="badge blue">Viabilità</span></div>
+          <div class="status" id="statusBox"></div>
+        </article>
+        <article class="card">
+          <div class="heading"><h2>Prossimi cambi di viabilità</h2><span class="badge blue">Programma</span></div>
+          <ul class="events" id="eventsBox"></ul>
+        </article>
+        <article class="card">
+          <div class="heading"><h2>Avanzamento secondo il programma</h2><span class="badge" id="pctBadge"></span></div>
+          <div class="value num" id="pct" style="margin-top:0">–</div>
+          <div class="muted num" id="pctNote"></div>
+          <div class="timeline" id="tl"></div>
+          <div class="kcount num" id="kcount"></div>
+          <p class="muted" style="margin-top:10px">In blu scuro i periodi di chiusura delle carreggiate A14 dir. (1° ottobre – 30 aprile).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FASI -->
+  <section class="section" id="fasi">
+    <article class="card">
+      <div class="eyebrow">Cronoprogramma semplificato · 2027–2029</div>
+      <h2 style="margin:6px 0 4px">Le fasi sulla SP 253R</h2>
+      <p class="muted" style="margin-bottom:12px">Le fasi da 1 a 7 si chiudono prima della chiusura A14 del 1° ottobre 2027, le fasi 8 e 9 si svolgono fra le due chiusure, la fase 10 segue la riapertura della carreggiata dir. Bologna. Durate indicative.</p>
+      <div class="gantt"><div class="ginner gwrap" id="spGantt" style="min-width:700px"></div></div>
+    </article>
+    <div class="plist" id="phList"></div>
+  </section>
+
+  <!-- CHIUSURE -->
+  <section class="section" id="chiusure">
+    <div class="seg" role="group" aria-label="Scegli la chiusura">
+      <button type="button" id="segS" aria-pressed="true">Ponte Sud · dir. Ravenna 2027–28</button>
+      <button type="button" id="segN" aria-pressed="false">Ponte Nord · dir. Bologna 2028–29</button>
+    </div>
+    <article class="card">
+      <div class="kv" id="clKv"></div>
+      <p id="clViab" class="small" style="margin-bottom:14px"></p>
+      <div class="gantt tg"><div class="ginner gwrap" id="clGantt" style="min-width:880px"></div></div>
+      <p class="muted" style="margin-top:12px">Calendario di 6 giorni su 7, festività escluse. Barre tratteggiate: lavorazioni che non richiedono la chiusura della carreggiata. Rombo rosso: chiusura e riapertura. La riapertura comprende una riserva per fermi meteo.</p>
+    </article>
+  </section>
+
+  <!-- PERSONALE -->
+  <section class="section" id="resources">
+    <div class="kpis" id="peoplekpis"></div>
+    <div class="heading"><h2>Squadre operative alla data indicata</h2><span class="muted">Presenze dimostrative ricavate dal cronoprogramma, da validare</span></div>
+    <div class="cards" id="teams"></div>
+  </section>
+
+  <!-- MEZZI -->
+  <section class="section" id="equipment">
+    <div class="kpis" id="eqkpis"></div>
+    <article class="card">
+      <div class="heading"><h2>Mezzi e attrezzature</h2><span class="badge blue" id="equipmentcount"></span></div>
+      <div id="equipmenttable"></div>
+    </article>
+  </section>
+
+  <!-- DOCUMENTI E FOTO -->
+  <section class="section" id="documents">
+    <div class="grid">
+      <article class="card"><div class="heading"><h2>Documenti di commessa</h2><span class="badge blue">Registro</span></div><div id="doclist"></div></article>
+      <article class="card">
+        <h2>Documentazione condivisa</h2>
+        <p style="margin-top:12px"><b>DALUX</b> · Elaborati, revisioni, verbali e coordinamento con DL, CSE, RUP e SA.</p>
+        <p style="margin-top:8px"><b>Vittoria RMS</b> · Adempimenti, controlli e documentazione di sicurezza e ambiente.</p>
+        <div class="notice">Le voci del registro sono riferimenti agli elaborati di progetto e di programma, non file allegati. Gli accessi alle piattaforme devono essere autorizzati dalla commessa.</div>
+      </article>
+    </div>
+    <div class="heading"><h2>Diario fotografico</h2><button class="btn" type="button" id="addphotos">Aggiungi foto locali</button><input type="file" id="photosinput" accept="image/*" multiple hidden></div>
+    <div class="cards" id="photos"></div>
+  </section>
+
+  <!-- AMBIENTE -->
+  <section class="section" id="ambiente">
+    <div id="envState0"></div>
+    <div class="grid g2">
+      <article class="card"><div class="heading"><h2>PM10 nelle 24 ore</h2><span class="muted">µg/m³ · media oraria</span></div><div class="envchart" id="chPM"></div><div class="envleg" id="legPM"></div></article>
+      <article class="card"><div class="heading"><h2>Rumore nelle 24 ore</h2><span class="muted">dB(A) · LAeq orario</span></div><div class="envchart" id="chDB"></div><div class="envleg" id="legDB"></div></article>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="heading"><h2>Centraline e vento</h2><span class="badge blue">Schema indicativo</span></div>
+        <div id="envMap"></div>
+        <p class="muted" style="margin-top:8px">Posizioni illustrative. La freccia indica dove soffia il vento misurato dall’anemometro di cantiere.</p>
+      </article>
+      <div id="envState"></div>
+    </div>
+    <div class="kpis" id="envKpis"></div>
+    <article class="card" style="margin-bottom:20px">
+      <div class="heading"><h2>Soglie, avvisi e interventi · ultimi 14 giorni</h2><span class="badge" id="envEvBadge"></span></div>
+      <p class="muted" style="margin:-8px 0 12px">Soglie di esempio, da fissare con la Direzione Lavori: PM10 50 / 75 µg/m³, PM2,5 30 / 45 µg/m³ come media oraria; rumore 65 / 70 dB(A) come LAeq orario.</p>
+      <div id="envEvents"></div>
+      <details style="margin-top:14px"><summary class="muted" style="cursor:pointer">Valori orari del giorno indicato (tabella)</summary><div id="envTable" style="margin-top:10px"></div></details>
+    </article>
+  </section>
+
+  <!-- INFO -->
+  <section class="section" id="info">
+    <div class="grid g2">
+      <article class="card"><h2>Come informiamo gli utenti</h2><ul class="ilist">
+        <li><b>Navigatori sempre aggiornati</b><span class="muted">Chiusure, restringimenti e deviazioni di ogni fase segnalati su Google Maps, Waze, TomTom e Apple Maps e aggiornati a ogni cambio di configurazione.</span></li>
+        <li><b>Pannelli a messaggio variabile</b><span class="muted">PMV a LED sulle direttrici di accesso alla SP 253R, lato Bagnacavallo e lato Ravenna.</span></li>
+        <li><b>Questa pagina</b><span class="muted">Raggiungibile dal QR code sui cartelli di cantiere: cronoprogramma, lavori in corso, viabilità e prossimi cambi di carreggiata.</span></li></ul></article>
+      <article class="card"><h2>Sicurezza lungo il cantiere</h2><ul class="ilist">
+        <li><b>Segnaletica ad alta visibilità</b><span class="muted">Cartelli in classe III microprismatica e strisce gialle provvisorie con microsfere di vetro.</span></li>
+        <li><b>Delineatori e luci sequenziali</b><span class="muted">Delineatori con sensore d'urto lungo i restringimenti; in A14 luci sequenziali LED sulle deviazioni.</span></li>
+        <li><b>Lavori notturni illuminati</b><span class="muted">Torri faro a fascio controllato, senza abbagliare chi transita.</span></li>
+        <li><b>Strada pulita</b><span class="muted">Impianto lavaruote all'uscita del cantiere e spazzatrice quando serve.</span></li></ul></article>
+      <article class="card"><h2>Quando passi dal cantiere</h2><ul class="ilist">
+        <li><b>Rispetta limiti e segnaletica provvisoria</b><span class="muted">La segnaletica gialla prevale su quella ordinaria.</span></li>
+        <li><b>In bicicletta</b><span class="muted">Usa il percorso protetto; dove indicato, procedi con la bici a mano.</span></li>
+        <li><b>Di notte</b><span class="muted">I cambi di viabilità sotto i viadotti e il varo delle travi avvengono con la SP 253R chiusa di notte: segui segnaletica e movieri.</span></li></ul></article>
+      <article class="card"><h2>Le date in questa pagina</h2><p class="muted" style="margin-top:12px">Le date sono indicative e derivano dal programma dei lavori. Le chiusure delle carreggiate A14 dir. sono ammesse solo dal 1° ottobre al 30 aprile, una carreggiata per stagione. Con il cursore in alto si vede lo stato del cantiere in qualsiasi giorno.</p></article>
+    </div>
+  </section>
+
+  <footer class="footer">RTI · Di Vincenzo Dino &amp; C. SpA / CONSCOOP · Acmar S.c.p.A. / Polo Autotrasporti Soc. Coop<br>Monitoraggio di commessa · Borgo Stecchi · scenario dimostrativo, date indicative dal programma lavori</footer>
+</main>
+
+<dialog id="detail"><button class="close" type="button" aria-label="Chiudi">×</button><div id="detailcontent"></div></dialog>
+
+<script>
+const TREE=[{"n":"Operazioni preliminari","ch":[{"n":"Consegna lavori e scavi archeologici preventivi","s":"2026-12-22","e":"2026-12-22","src":"C31-9","ms":1},{"n":"Risoluzione interferenze in fase temporanea","s":"2026-12-22","e":"2026-12-22","src":"C31-10"},{"n":"Bonifica ordigni fuori dalla A14 dir.","s":"2026-12-23","e":"2027-01-01","src":"C31-11"},{"n":"Accessi, segnaletica, recinzione e tracciamenti","s":"2027-01-02","e":"2027-01-15","src":"C31-13"},{"n":"Baraccamenti e depositi","s":"2027-01-16","e":"2027-01-29","src":"C31-14"},{"n":"Trasporti e accatastamenti","s":"2027-01-30","e":"2027-02-12","src":"C31-15"},{"n":"Lavori per la risoluzione delle interferenze","s":"2027-03-08","e":"2027-04-06","src":"C31-12"}]},{"n":"Rami e rotatorie","ch":[{"n":"Rami e rotatoria Nord · 1ª parte","ch":[{"n":"Demolizioni e pulizia","s":"2027-02-13","e":"2027-03-04","src":"C31-18"},{"n":"Rilevati e parti terminali dei sottopassi S01 e S02 nord","s":"2027-03-05","e":"2027-05-13","src":"C31-19"},{"n":"Finiture e pavimentazioni","s":"2027-05-14","e":"2027-06-02","src":"C31-20"}]},{"n":"Rami e rotatoria Sud · 1ª parte","ch":[{"n":"Demolizioni e pulizia","s":"2027-02-13","e":"2027-03-04","src":"C31-22"},{"n":"Rilevati e parte terminale del sottopasso S01 sud","s":"2027-03-05","e":"2027-05-13","src":"C31-23"},{"n":"Finiture e pavimentazioni","s":"2027-05-14","e":"2027-06-02","src":"C31-24"}]},{"n":"Rami e rotatoria Nord · scarpata A14","ch":[{"n":"Demolizioni e pulizia","s":"2027-06-10","e":"2027-06-19","src":"C31-27"},{"n":"Rilevati e opere minori","s":"2027-06-20","e":"2027-07-24","src":"C31-28"},{"n":"Finiture e pavimentazioni","s":"2027-07-25","e":"2027-08-03","src":"C31-29"}]},{"n":"Rami e rotatoria Sud · scarpata A14","ch":[{"n":"Demolizioni e pulizia","s":"2028-05-16","e":"2028-05-25","src":"C31-31"},{"n":"Rilevati e opere minori","s":"2028-05-26","e":"2028-06-29","src":"C31-32"},{"n":"Finiture e pavimentazioni","s":"2028-06-30","e":"2028-07-09","src":"C31-33"}]}]},{"n":"SP 253R e fondazioni dei ponti","ch":[{"n":"Paratie a servizio della SP 253R","ch":[{"n":"Berlinese Sud lato strada","s":"2027-04-20","e":"2027-05-09","src":"est"},{"n":"Berlinese Nord lato strada","s":"2027-05-10","e":"2027-05-29","src":"est"},{"n":"Berlinese esterna","s":"2027-05-30","e":"2027-06-18","src":"est"},{"n":"Berlinese esterna lato rilevato, a filo campagna e prolungata di 15 m verso Sud","s":"2027-06-19","e":"2027-07-08","src":"est"}]},{"n":"Fondazioni, elevazioni e pulvini dei ponti","ch":[{"n":"Scavi all'interno delle berlinesi fino al piano di fondazione","s":"2027-07-09","e":"2027-07-16","src":"est"},{"n":"Micropali di rinforzo dei plinti esistenti e delle nuove pile","s":"2027-07-17","e":"2027-07-30","src":"est"},{"n":"Cordoli di rinforzo e fondazioni delle nuove pile","s":"2027-07-31","e":"2027-08-13","src":"est"},{"n":"Rinterro","s":"2027-08-14","e":"2027-08-18","src":"est"},{"n":"Ringrosso dei fusti delle pile esistenti","s":"2027-08-19","e":"2027-09-01","src":"est"},{"n":"Elevazione delle nuove pile","s":"2027-09-02","e":"2027-09-15","src":"est"},{"n":"Pulvini","s":"2027-09-16","e":"2027-09-26","src":"est"}]},{"n":"Adeguamento sede SP 253R · fase II","ch":[{"n":"Demolizioni e pulizia","s":"2028-07-11","e":"2028-07-17","src":"C31-43"},{"n":"Opere minori","s":"2028-07-18","e":"2028-08-16","src":"C31-44"},{"n":"Pavimentazioni","s":"2028-08-17","e":"2028-08-30","src":"C31-45"},{"n":"Finiture","s":"2028-08-31","e":"2028-09-06","src":"C31-46"}]}]},{"n":"Linee ASPI e corsie di emergenza","ch":[{"n":"Spostamento linee ASPI · fase A","s":"2027-06-03","e":"2027-06-09","src":"C31-25"},{"n":"Potenziamento corsia di emergenza dir. Bologna","s":"2027-06-28","e":"2027-07-12","src":"C31-48"},{"n":"Fibra ottica nei nuovi cavidotti","s":"2027-07-12","e":"2027-07-16","src":"C31-47"},{"n":"Attivazione varco provvisorio km 15+440","s":"2027-08-17","e":"2027-08-17","src":"C31-49"},{"n":"Linee ASPI su portale sopra la SP 253R · fase B","s":"2028-09-25","e":"2028-10-01","src":"C31-41"},{"n":"Posizionamento definitivo linee ASPI · fase C","s":"2029-04-23","e":"2029-04-29","src":"C31-88"}]},{"n":"Chiusura A14 dir. Ravenna · ponte Sud","ch":[{"n":"Chiusura della carreggiata","s":"2027-10-01","e":"2027-10-01","ms":1},{"n":"Riapertura della carreggiata","s":"2028-04-29","e":"2028-04-29","ms":1},{"n":"Chiusura della carreggiata e preparazione","ch":[{"n":"Installazione della deviazione: segnaletica, varchi nello spartitraffico, delimitazione","s":"2027-10-01","e":"2027-10-05","src":"V3S-2"},{"n":"Bonifica ordigni a tergo delle spalle e nello spartitraffico","s":"2027-10-06","e":"2027-10-11","src":"V3S-3"},{"n":"Rimozione barriere, fresatura pavimentazione e giunti","s":"2027-10-06","e":"2027-10-09","src":"V3S-4"}]},{"n":"Consolidamento, opere provvisionali e sollevamento","ch":[{"n":"Torrini e martinetti sulle pile, dal piano della SP 253R","s":"2027-10-01","e":"2027-10-09","src":"V3S-13","sh":1},{"n":"Berlinesi nello spartitraffico (74 micropali)","s":"2027-10-12","e":"2027-10-19","src":"V3S-6"},{"n":"Cordolo di testa delle berlinesi","s":"2027-10-20","e":"2027-10-23","src":"V3S-7"},{"n":"Jet grouting a tergo delle spalle","ch":[{"n":"Impianto di miscelazione, attrezzaggio e campo prova","s":"2027-10-12","e":"2027-10-14","src":"V3S-9"},{"n":"Perforazioni verticali Ø75–140 mm","s":"2027-10-15","e":"2027-10-20","src":"V3S-10"},{"n":"Posa dei tubi valvolati e guaina","s":"2027-10-16","e":"2027-10-21","src":"V3S-11"},{"n":"Iniezioni di miscela cementizia a pressione","s":"2027-10-19","e":"2027-10-25","src":"V3S-12"}]},{"n":"Sterro al piede delle spalle e torrini alle spalle","s":"2027-10-26","e":"2027-11-10","src":"V3S-14"},{"n":"Ritegni provvisori e taglio dei vincoli","s":"2027-11-11","e":"2027-11-13","src":"V3S-15"},{"n":"Sollevamento degli impalcati (35 cm provvisori)","s":"2027-11-15","e":"2027-11-17","src":"V3S-16"}]},{"n":"Nuove spalle","ch":[{"n":"Scavo a tergo delle spalle esistenti","s":"2027-11-18","e":"2027-11-27","src":"V3S-18"},{"n":"Demolizione sommità spalle e paraghiaia","s":"2027-11-18","e":"2027-11-25","src":"V3S-19"},{"n":"Spalla Est","ch":[{"n":"Pali Ø1000 L = 35 m (18 pali)","s":"2027-11-29","e":"2027-12-20","src":"V3S-21"},{"n":"Plinto","s":"2027-12-21","e":"2028-01-05","src":"V3S-22"},{"n":"Elevazione, muri e paraghiaia arretrato","s":"2028-01-07","e":"2028-01-22","src":"V3S-23"},{"n":"Maturazione dei getti","s":"2028-01-24","e":"2028-02-04","src":"V3S-24"},{"n":"Nuovi baggioli","s":"2028-01-24","e":"2028-01-26","src":"V3S-25"},{"n":"Maturazione dei baggioli","s":"2028-01-27","e":"2028-02-02","src":"V3S-26"},{"n":"Posa degli isolatori","s":"2028-02-03","e":"2028-02-04","src":"V3S-27"},{"n":"Rinterro e misto cementato","s":"2028-02-05","e":"2028-02-08","src":"V3S-28"}]},{"n":"Spalla Ovest","ch":[{"n":"Pali Ø1000 L = 35 m (18 pali)","s":"2027-12-21","e":"2028-01-13","src":"V3S-30"},{"n":"Plinto","s":"2028-01-14","e":"2028-01-27","src":"V3S-31"},{"n":"Elevazione, muri e paraghiaia arretrato","s":"2028-01-28","e":"2028-02-12","src":"V3S-32"},{"n":"Maturazione dei getti","s":"2028-02-14","e":"2028-02-25","src":"V3S-33"},{"n":"Nuovi baggioli","s":"2028-02-14","e":"2028-02-16","src":"V3S-34"},{"n":"Maturazione dei baggioli","s":"2028-02-17","e":"2028-02-23","src":"V3S-35"},{"n":"Posa degli isolatori","s":"2028-02-24","e":"2028-02-25","src":"V3S-36"},{"n":"Rinterro e misto cementato","s":"2028-02-26","e":"2028-02-29","src":"V3S-37"}]}]},{"n":"Appoggi, impalcato e adeguamento sismico","ch":[{"n":"Demolizione sbalzo di soletta e cordolo interno","s":"2027-11-15","e":"2027-11-25","src":"V3S-39"},{"n":"Pile: nuovi baggioli e isolatori","s":"2027-11-15","e":"2027-12-04","src":"V3S-40"},{"n":"Assemblaggio a piè d'opera delle travi metalliche","s":"2027-11-29","e":"2027-12-10","src":"V3S-41","sh":1},{"n":"Abbassamento degli impalcati sui nuovi isolatori (+15 cm)","s":"2028-03-01","e":"2028-03-03","src":"V3S-42"},{"n":"Varo delle travi metalliche (sopra la SP 253R solo di notte)","s":"2028-03-04","e":"2028-03-08","src":"V3S-43"},{"n":"Catena cinematica: barre Ø40 fra le campate","s":"2028-03-04","e":"2028-03-09","src":"V3S-45"},{"n":"Smontaggio dei castelletti","s":"2028-03-04","e":"2028-03-09","src":"V3S-47","sh":1},{"n":"Nuova soletta su predalles e cordoli","s":"2028-03-09","e":"2028-03-22","src":"V3S-44"},{"n":"Maturazione della soletta","s":"2028-03-23","e":"2028-03-29","src":"V3S-46"}]},{"n":"Finiture, collaudo e riapertura","ch":[{"n":"Impermeabilizzazione dell'impalcato","s":"2028-03-30","e":"2028-04-01","src":"V3S-49"},{"n":"Barriere H4 bordo ponte","s":"2028-03-30","e":"2028-04-04","src":"V3S-50"},{"n":"Pavimentazione e raccordo della livelletta (+15 cm)","s":"2028-04-03","e":"2028-04-07","src":"V3S-51"},{"n":"Giunti su spalle e pile","s":"2028-04-08","e":"2028-04-14","src":"V3S-52"},{"n":"Segnaletica definitiva","s":"2028-04-15","e":"2028-04-18","src":"V3S-53"},{"n":"Prova di carico","s":"2028-04-15","e":"2028-04-18","src":"V3S-54"},{"n":"Riserva per fermi meteo","s":"2028-04-19","e":"2028-04-26","src":"V3S-55"},{"n":"Rimozione della deviazione e riapertura","s":"2028-04-27","e":"2028-04-29","src":"V3S-56"}]},{"n":"Altre lavorazioni nel periodo","ch":[{"n":"Potenziamento corsia di emergenza dir. Ravenna","s":"2027-10-11","e":"2027-11-05","src":"V3S-59","sh":1},{"n":"Prolungamento del sottopasso S01","s":"2027-11-29","e":"2027-12-28","src":"V3S-58","sh":1}]}],"cl":"S"},{"n":"Chiusura A14 dir. Bologna · ponte Nord","ch":[{"n":"Chiusura della carreggiata","s":"2028-10-02","e":"2028-10-02","ms":1},{"n":"Riapertura della carreggiata","s":"2029-04-30","e":"2029-04-30","ms":1},{"n":"Chiusura della carreggiata e preparazione","ch":[{"n":"Installazione della deviazione: segnaletica, varchi nello spartitraffico, delimitazione","s":"2028-10-02","e":"2028-10-05","src":"V3N-2"},{"n":"Bonifica ordigni a tergo delle spalle e nello spartitraffico","s":"2028-10-06","e":"2028-10-11","src":"V3N-3"},{"n":"Rimozione barriere, fresatura pavimentazione e giunti","s":"2028-10-06","e":"2028-10-10","src":"V3N-4"}]},{"n":"Consolidamento, opere provvisionali e sollevamento","ch":[{"n":"Torrini e martinetti sulle pile, dal piano della SP 253R","s":"2028-10-02","e":"2028-10-10","src":"V3N-13","sh":1},{"n":"Jet grouting a tergo delle spalle","ch":[{"n":"Impianto di miscelazione, attrezzaggio e campo prova","s":"2028-10-12","e":"2028-10-14","src":"V3N-9"},{"n":"Perforazioni verticali Ø75–140 mm","s":"2028-10-16","e":"2028-10-20","src":"V3N-10"},{"n":"Posa dei tubi valvolati e guaina","s":"2028-10-17","e":"2028-10-21","src":"V3N-11"},{"n":"Iniezioni di miscela cementizia a pressione","s":"2028-10-19","e":"2028-10-25","src":"V3N-12"}]},{"n":"Sterro al piede delle spalle e torrini alle spalle","s":"2028-10-26","e":"2028-11-10","src":"V3N-14"},{"n":"Ritegni provvisori e taglio dei vincoli","s":"2028-11-11","e":"2028-11-14","src":"V3N-15"},{"n":"Sollevamento degli impalcati (35 cm provvisori)","s":"2028-11-15","e":"2028-11-17","src":"V3N-16"}]},{"n":"Nuove spalle","ch":[{"n":"Scavo a tergo delle spalle esistenti","s":"2028-11-18","e":"2028-11-28","src":"V3N-18"},{"n":"Demolizione sommità spalle e paraghiaia","s":"2028-11-18","e":"2028-11-25","src":"V3N-19"},{"n":"Spalla Est","ch":[{"n":"Pali Ø1000 L = 35 m (18 pali)","s":"2028-11-29","e":"2028-12-20","src":"V3N-21"},{"n":"Plinto","s":"2028-12-21","e":"2029-01-08","src":"V3N-22"},{"n":"Elevazione, muri e paraghiaia arretrato","s":"2029-01-09","e":"2029-01-24","src":"V3N-23"},{"n":"Maturazione dei getti","s":"2029-01-25","e":"2029-02-06","src":"V3N-24"},{"n":"Nuovi baggioli","s":"2029-01-25","e":"2029-01-27","src":"V3N-25"},{"n":"Maturazione dei baggioli","s":"2029-01-29","e":"2029-02-03","src":"V3N-26"},{"n":"Posa degli isolatori","s":"2029-02-05","e":"2029-02-06","src":"V3N-27"},{"n":"Rinterro e misto cementato","s":"2029-02-07","e":"2029-02-09","src":"V3N-28"}]},{"n":"Spalla Ovest","ch":[{"n":"Pali Ø1000 L = 35 m (18 pali)","s":"2028-12-21","e":"2029-01-15","src":"V3N-30"},{"n":"Plinto","s":"2029-01-16","e":"2029-01-29","src":"V3N-31"},{"n":"Elevazione, muri e paraghiaia arretrato","s":"2029-01-30","e":"2029-02-14","src":"V3N-32"},{"n":"Maturazione dei getti","s":"2029-02-15","e":"2029-02-27","src":"V3N-33"},{"n":"Nuovi baggioli","s":"2029-02-15","e":"2029-02-17","src":"V3N-34"},{"n":"Maturazione dei baggioli","s":"2029-02-19","e":"2029-02-24","src":"V3N-35"},{"n":"Posa degli isolatori","s":"2029-02-26","e":"2029-02-27","src":"V3N-36"},{"n":"Rinterro e misto cementato","s":"2029-02-28","e":"2029-03-02","src":"V3N-37"}]}]},{"n":"Appoggi, impalcato e adeguamento sismico","ch":[{"n":"Demolizione sbalzo di soletta e cordolo interno","s":"2028-11-15","e":"2028-11-25","src":"V3N-39"},{"n":"Pile: nuovi baggioli e isolatori","s":"2028-11-15","e":"2028-12-05","src":"V3N-40"},{"n":"Assemblaggio a piè d'opera delle travi metalliche","s":"2028-11-29","e":"2028-12-11","src":"V3N-41","sh":1},{"n":"Abbassamento degli impalcati sui nuovi isolatori (+15 cm)","s":"2029-03-03","e":"2029-03-06","src":"V3N-42"},{"n":"Varo delle travi metalliche (sopra la SP 253R solo di notte)","s":"2029-03-07","e":"2029-03-10","src":"V3N-43"},{"n":"Catena cinematica: barre Ø40 fra le campate","s":"2029-03-07","e":"2029-03-12","src":"V3N-45"},{"n":"Smontaggio dei castelletti","s":"2029-03-07","e":"2029-03-12","src":"V3N-47","sh":1},{"n":"Nuova soletta su predalles e cordoli","s":"2029-03-12","e":"2029-03-24","src":"V3N-44"},{"n":"Maturazione della soletta","s":"2029-03-26","e":"2029-03-31","src":"V3N-46"}]},{"n":"Finiture, collaudo e riapertura","ch":[{"n":"Impermeabilizzazione dell'impalcato","s":"2029-04-03","e":"2029-04-05","src":"V3N-49"},{"n":"Barriere H4 bordo ponte","s":"2029-04-03","e":"2029-04-07","src":"V3N-50"},{"n":"Pavimentazione e raccordo della livelletta (+15 cm)","s":"2029-04-06","e":"2029-04-11","src":"V3N-51"},{"n":"Giunti su spalle e pile","s":"2029-04-12","e":"2029-04-18","src":"V3N-52"},{"n":"Segnaletica definitiva","s":"2029-04-19","e":"2029-04-20","src":"V3N-53"},{"n":"Prova di carico","s":"2029-04-19","e":"2029-04-20","src":"V3N-54"},{"n":"Riserva per fermi meteo","s":"2029-04-21","e":"2029-04-26","src":"V3N-55"},{"n":"Rimozione della deviazione e riapertura","s":"2029-04-27","e":"2029-04-30","src":"V3N-56"}]},{"n":"Altre lavorazioni nel periodo","ch":[{"n":"Prolungamento dei sottopassi S01 e S02","s":"2028-11-29","e":"2028-12-29","src":"V3N-58","sh":1}]}],"cl":"N"},{"n":"Rete scolante, impianti e finiture","ch":[{"n":"Rete scolante, vasche e recapiti","ch":[{"n":"Demolizioni e pulizia","s":"2028-12-12","e":"2028-12-18","src":"C31-81"},{"n":"Opere minori","s":"2028-12-19","e":"2029-01-17","src":"C31-82"},{"n":"Finiture e pavimentazioni","s":"2029-01-18","e":"2029-01-24","src":"C31-83"}]},{"n":"Impianti e pubblica illuminazione","ch":[{"n":"Demolizioni e pulizia","s":"2029-01-09","e":"2029-01-15","src":"C31-85"},{"n":"Opere minori","s":"2029-01-16","e":"2029-02-04","src":"C31-86"},{"n":"Finiture e pavimentazioni","s":"2029-02-05","e":"2029-02-11","src":"C31-87"}]},{"n":"Pavimentazioni e segnaletica SP 253R","ch":[{"n":"Demolizioni e pulizia","s":"2029-04-30","e":"2029-05-06","src":"C31-90"},{"n":"Pavimentazioni","s":"2029-05-07","e":"2029-05-19","src":"C31-91"},{"n":"Finiture e segnaletica","s":"2029-05-20","e":"2029-05-26","src":"C31-92"}]},{"n":"Finiture e apertura del nuovo svincolo","ch":[{"n":"Demolizioni e pulizia","s":"2029-05-27","e":"2029-06-05","src":"C31-94"},{"n":"Pannelli a messaggio variabile e segnaletica","s":"2029-06-06","e":"2029-06-15","src":"C31-95"},{"n":"Finiture","s":"2029-06-16","e":"2029-06-25","src":"C31-96"}]},{"n":"Finiture: verde, pavimentazioni e segnaletica","s":"2029-06-26","e":"2029-07-02","src":"C31-97"},{"n":"Ripiegamento del cantiere e pulizia","s":"2029-07-03","e":"2029-07-08","src":"C31-98"}]}];
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const DAY=864e5;
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/DAY)};
+const toDate=n=>new Date(n*DAY);
+const fmt=(n,o)=>toDate(n).toLocaleDateString('it-IT',Object.assign({day:'numeric',month:'long',year:'numeric',timeZone:'UTC'},o||{}));
+const fmtDM=n=>toDate(n).toLocaleDateString('it-IT',{day:'numeric',month:'long',timeZone:'UTC'});
+const fmtS=n=>toDate(n).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'2-digit',timeZone:'UTC'});
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const START=D('2026-12-22'), END=D('2029-07-08');
+const CR=[D('2027-10-01'),D('2028-04-29')], CB=[D('2028-10-02'),D('2029-04-30')];
+const VARO={S:[D('2028-03-04'),D('2028-03-08')],N:[D('2029-03-07'),D('2029-03-10')]};
+
+/* ---------- albero del cronoprogramma ---------- */
+let NID=0; const ALL=[];
+function prep(n,depth,parent,cl){
+  n.id='n'+(NID++); n.d=depth; n.p=parent; n.cl=n.cl||cl||null; ALL.push(n);
+  if(n.ch){n.ch.forEach(c=>prep(c,depth+1,n,n.cl)); n.S=Math.min(...n.ch.map(c=>c.S)); n.E=Math.max(...n.ch.map(c=>c.E));}
+  else {n.S=D(n.s); n.E=D(n.e);}
+}
+TREE.forEach(g=>prep(g,0,null,null));
+const LEAVES=ALL.filter(n=>!n.ch), WORK=LEAVES.filter(n=>!n.ms);
+const pathOf=n=>{const a=[];let p=n.p;while(p){a.unshift(p.n);p=p.p}return a.join(' > ')};
+WORK.forEach(n=>{const p=pathOf(n);n.path=p;n.area=n.cl==='S'?'Sud':n.cl==='N'?'Nord':/Rotatoria Nord|rotatoria Nord/.test(p)?'Nord':/rotatoria Sud/.test(p)?'Sud':'Trasversale'});
+
+/* ---------- squadre (composizione dal file di commessa) ---------- */
+const TEAMS=[
+ ['S1','Terre e rilevati Nord','1 capo squadra · 3 specializzati · 2 comuni',(n,p)=>/rotatoria Nord/.test(p)&&/Rilevati|Demolizioni/.test(n.n)],
+ ['S2','Terre e rilevati Sud','1 capo squadra · 3 specializzati · 2 comuni',(n,p)=>/rotatoria Sud/.test(p)&&/Rilevati|Demolizioni/.test(n.n)],
+ ['S3','Trattamento a calce','1 capo squadra · 3 specializzati',(n)=>/^Rilevati/.test(n.n)],
+ ['S4','Paratie e fondazioni','1 capo squadra · 4 specializzati · 1 comune',(n)=>/Berlines|Cordolo di testa|Pali Ø1000|Impianto di miscelazione|Perforazioni|tubi valvolati|Iniezioni|Micropali di rinforzo/.test(n.n)],
+ ['S5','Strutture e sottopassi','1 capo squadra · 5 specializzati · 2 comuni',(n)=>/Plinto|Elevazione|Rinterro|Nuova soletta|sottopass|Scavo a tergo|Nuovi baggioli|Cordoli di rinforzo|Ringrosso|Pulvini/.test(n.n)],
+ ['S6','Sollevamenti e appoggi','1 responsabile · 1 capo squadra · 4 specializzati',(n)=>/orrini|martinetti|Ritegni|Sollevamento degli|Abbassamento|Varo|Catena cinematica|castelletti|isolatori|Assemblaggio|Prova di carico/.test(n.n)],
+ ['S7','Conglomerati bituminosi','1 capo squadra · 3 specializzati · 2 qualificati · 1 comune',(n)=>/avimentazion|fresatura|Impermeabilizzazione|Giunti|Potenziamento corsia/.test(n.n)],
+ ['S8','Vasche e drenaggi','1 capo squadra · 3 specializzati · 2 comuni',(n,p)=>/Rete scolante/.test(p)],
+ ['S9','Impianti e illuminazione','1 capo squadra · 3 specializzati · 1 comune',(n,p)=>/Impianti e pubblica/.test(p)||/ASPI|Fibra ottica/.test(n.n)],
+ ['S10','Allestimenti e segnaletica','1 capo squadra · 2 qualificati · 1 comune',(n)=>/egnaletica|deviazione|Barriere H4|PMV|Pannelli a messaggio|Baraccamenti|Trasporti e accatastamenti|varco/.test(n.n)],
+ ['S11','Demolizioni e opere minori','1 capo squadra · 2 specializzati · 2 comuni',(n)=>/Demolizion|Opere minori|^Finiture$|Ripiegamento|interferenze|Consegna lavori|Rimozione barriere|^Scavi all/.test(n.n)],
+ ['S12','Bonifica ordigni (ditta specializzata)','1 tecnico BOE · 3 operatori',(n)=>/Bonifica ordigni/.test(n.n)]
+].map(([id,name,comp,fn])=>{const size=(comp.match(/\d+/g)||[]).reduce((a,b)=>a+Number(b),0);return {id,name,comp,size,acts:WORK.filter(n=>fn(n,n.path))}});
+const DOUBLE=/Impianto di miscelazione|Perforazioni|tubi valvolati|Iniezioni|Berlinesi|Pile: nuovi baggioli/;
+
+/* ---------- mezzi ---------- */
+const EQUIP=[
+ ['M01','Escavatore cingolato 25 t','S1'],['M02','Rullo compattatore','S1'],['M03','Escavatore cingolato 25 t','S2'],['M04','Rullo compattatore','S2'],
+ ['M05','Stabilizzatrice per trattamento a calce','S3'],
+ ['M06','Perforatrice per micropali','S4',/Berlines|Micropali di rinforzo/],['M07','Perforatrice per pali Ø1000','S4',/Pali Ø1000/],['M09','Impianto di miscelazione e pompa per jet grouting','S4',/miscelazione|Perforazioni|tubi valvolati|Iniezioni/],
+ ['M10','Autobetoniera e pompa calcestruzzo','S5'],['M11','Sollevatore telescopico','S5'],
+ ['M12','Sistema martinetti sincronizzati','S6',/orrini|martinetti|Sollevamento degli|Abbassamento|Ritegni/],['M13','Autogrù','S6'],['M14','Gru di grande portata per il varo','S6',/Varo/],['M15','Attrezzature di posa appoggi','S6',/isolatori/],
+ ['M16','Vibrofinitrice','S7',/avimentazion|Potenziamento/],['M17','Fresatrice stradale','S7',/fresatura|avimentazion/],['M18','Rullo per conglomerati','S7',/avimentazion|Potenziamento/],
+ ['M19','Miniescavatore','S8'],['M20','Piattaforma aerea','S9'],
+ ['M21','Autocarro con attenuatore d\'urto','S10'],['M22','Autocarro attrezzato','S10'],
+ ['M23','Escavatore con martello demolitore','S11',/Demolizion|Rimozione barriere/],
+ ['M24','Impianto lavaruote all\'uscita del cantiere','*'],['M25','Spazzatrice stradale','*']
+].map(([id,name,team,re])=>({id,name,team,re}));
+
+/* ---------- fasi SP 253R ---------- */
+const PHASES=[
+ {n:'',id:'pre',t:'Operazioni preliminari',s:'2026-12-22',e:'2027-04-06',d:'Consegna dei lavori, scavi archeologici preventivi, bonifica ordigni, accessi, recinzioni e baraccamenti.',u:'La viabilità resta quella attuale.'},
+ {n:'1',id:'f1',t:'Rotatorie fuori sede e pista ciclabile protetta',s:'2027-02-13',e:'2027-06-02',d:'Realizziamo le rotatorie Nord e Sud e i tratti dei rami esterni alla sede stradale, con il traffico sulla sede esistente. Accanto alla strada resta una pista ciclabile larga 2,00 m, separata dalla carreggiata e dalle aree di lavoro con delimitatori tipo defleco.',u:'La pista ciclopedonale resta aperta dal primo giorno, nessuna modifica alla viabilità esistente.'},
+ {n:'2',id:'f2',t:'Rotatoria e viabilità Sud definitive, accessi provvisori',s:'2027-03-01',e:'2027-04-19',d:'Realizziamo subito, nella configurazione finale, la rotatoria Sud, la viabilità lato Sud e il relativo tratto di pista ciclabile. Un tratto di viabilità provvisoria collega alla rotatoria l\'abitazione accanto ai viadotti e il capannone. Sotto le pile esistenti stendiamo una striscia di pavimentazione provvisoria lato Nord.',u:'Gli accessi alle strade laterali e alle proprietà private hanno subito un assetto stabile, regolato dalla rotatoria e lontano dal cantiere.'},
+ {n:'3',id:'f3',t:'Carreggiata a 6,00 m, ciclabile lato Nord e berlinese Sud lato strada',s:'2027-04-20',e:'2027-05-09',d:'Mettiamo in esercizio la rotatoria Sud. La SP 253R resta sulla sede attuale, ristretta a 6,00 m; la pista ciclabile passa lato Nord sull\'allargamento provvisorio, con un attraversamento a Nord. Realizziamo il primo tratto di berlinese, con la rampa di accesso agli scavi a Sud.',u:'Viabilità garantita a doppio senso sulla sede attuale; i mezzi d\'opera non interferiscono con carreggiata e pista ciclabile.'},
+ {n:'4',id:'f4',t:'Pista ciclabile sulla sede esistente e berlinese Nord lato strada',s:'2027-05-10',e:'2027-05-29',d:'Completata la prima paratia, riportiamo la pista ciclabile sul percorso attuale e realizziamo la berlinese Nord lato strada.',u:'Ciclisti e pedoni hanno un percorso continuo, collegato a quello definitivo.'},
+ {n:'5a',id:'f5a',t:'Carreggiata provvisoria da 6,50 m e berlinese esterna',s:'2027-05-30',e:'2027-06-18',d:'Spostiamo le barriere New Jersey a ridosso delle paratie: due corsie da 3,25 m e un marciapiede ciclopedonale da 1,10 m (bici a mano), separato dalla carreggiata con delimitatori. In questa configurazione realizziamo la berlinese esterna.',u:'Corsie più larghe, che rendono più agevole l\'incrocio dei mezzi pesanti, e un passaggio sempre garantito per pedoni e ciclisti.'},
+ {n:'5b',id:'f5b',t:'Berlinese esterna lato rilevato',s:'2027-06-19',e:'2027-07-08',d:'Realizziamo la berlinese esterna lato rilevato a filo campagna e la prolunghiamo di circa 15 m verso Sud: insieme ai tratti già eseguiti delimita la rampa di discesa agli scavi.',u:'I mezzi entrano negli scavi da Sud, lontano dalla carreggiata e dal percorso ciclopedonale.'},
+ {n:'6',id:'f6',t:'Scavi, rinforzo delle fondazioni e nuove pile',s:'2027-07-09',e:'2027-09-26',d:'All\'interno delle berlinesi eseguiamo gli scavi, il rinforzo dei plinti esistenti con micropali, le fondazioni delle nuove pile e il rinterro; poi ringrosso delle pile esistenti ed elevazione delle nuove.',u:'Viabilità garantita a doppio senso per tutta la durata delle lavorazioni più lunghe, senza cambi di carreggiata.'},
+ {n:'7',id:'f7',t:'Pavimentazione provvisoria fra le pile e la strada',s:'2027-09-16',e:'2027-09-30',d:'Realizziamo una pavimentazione provvisoria dalle pile fino alla strada, su cui deviare il traffico nelle fasi successive.',u:'Le lavorazioni sotto gli impalcati si potranno svolgere con il traffico deviato, senza interrompere la circolazione.'},
+ {n:'A14',id:'cr',cl:true,t:'Chiusura A14 dir. Ravenna · ponte Sud',s:'2027-10-01',e:'2028-04-29',d:'Adeguamento e allargamento del ponte Sud a carreggiata chiusa. Il dettaglio è nella sezione Chiusure A14.',u:'Viabilità garantita sulla SP 253R: aperta a doppio senso, con percorso ciclopedonale protetto. L\'unico disagio è il fermo notturno durante il varo delle travi.'},
+ {n:'8',id:'f8',t:'Consolidamento dell\'intradosso degli impalcati',s:'2028-05-01',e:'2028-07-10',d:'Fra le due chiusure consolidiamo l\'intradosso una metà per volta: prima il traffico va verso le pile lato Ravenna e lavoriamo sulla metà lato Bologna, poi il contrario. La pista ciclabile segue il percorso dello stato di fatto.',u:'Niente sensi unici alternati: un solo spostamento di carreggiata per ciascuna metà, fatto di notte.'},
+ {n:'9',id:'f9',t:'Sede stradale definitiva',s:'2028-07-11',e:'2028-09-06',d:'Adeguiamo la SP 253R sul sedime finale. Per la presenza dei torrini provvisori sotto i viadotti manteniamo due corsie da 3,25 m e una pista ciclabile da 2,00 m protetta.',u:'Carreggiata più larga di quella prevista dal progetto e pista ciclabile da 2,00 m, sempre protetta.'},
+ {n:'A14',id:'cb',cl:true,t:'Chiusura A14 dir. Bologna · ponte Nord',s:'2028-10-02',e:'2029-04-30',d:'Stessa sequenza del ponte Sud, con il traffico autostradale deviato sulla carreggiata dir. Ravenna già allargata.',u:'Viabilità garantita sulla SP 253R: doppio senso su due corsie da 3,25 m e pista ciclabile da 2,00 m protetta.'},
+ {n:'10',id:'f10',t:'Muro controterra, finiture e viabilità finale',s:'2029-05-01',e:'2029-07-08',d:'Realizziamo il muro controterra, pavimentazioni, segnaletica, pannelli a messaggio variabile e verde. Rimossi i torrini, portiamo la viabilità nella configurazione finale e apriamo lo svincolo.',u:'Un solo spostamento conclusivo verso la viabilità definitiva; eventuali limitazioni solo di notte.'}
+].map(p=>Object.assign(p,{S:D(p.s),E:D(p.e)}));
+
+/* ---------- viabilità ---------- */
+const CFG={
+ c0:{name:'Viabilità ordinaria',sp:['ok','Aperta a doppio senso','Sede esistente, una corsia per senso di marcia'],bike:['ok','Aperto','Pista ciclopedonale esistente']},
+ c1:{name:'Viabilità aperta, ciclabile protetta',sp:['ok','Aperta a doppio senso','Nessuna modifica alla sede esistente'],bike:['ok','Aperta e protetta','Pista ciclabile da 2,00 m separata con delimitatori']},
+ c3:{name:'Viabilità garantita a doppio senso',sp:['warn','Aperta a doppio senso, 6,00 m','Fra barriere New Jersey; rotatoria Sud in esercizio'],bike:['ok','Aperta, lato Nord','Sull\'allargamento provvisorio, con attraversamento a Nord']},
+ c4:{name:'Viabilità garantita a doppio senso',sp:['warn','Aperta a doppio senso, 6,00 m','Fra barriere New Jersey'],bike:['ok','Aperta, sul percorso attuale','Collegato al percorso definitivo']},
+ c5:{name:'Viabilità garantita a doppio senso',sp:['warn','Aperta a doppio senso, 2 × 3,25 m','Barriere New Jersey a ridosso delle berlinesi'],bike:['warn','Aperto, bici a mano','Marciapiede ciclopedonale da 1,10 m protetto']},
+ c8a:{name:'Viabilità garantita, traffico verso le pile lato Ravenna',sp:['warn','Aperta a doppio senso','Sulla pavimentazione provvisoria; lavori sulla metà lato Bologna separati dal traffico'],bike:['ok','Aperto, percorso abituale','Separato dal traffico']},
+ c8b:{name:'Viabilità garantita, traffico verso le pile lato Bologna',sp:['warn','Aperta a doppio senso','Sulla pavimentazione provvisoria; lavori sulla metà lato Ravenna separati dal traffico'],bike:['ok','Aperto, percorso abituale','Separato dal traffico']},
+ c9:{name:'Viabilità garantita a doppio senso',sp:['warn','Aperta a doppio senso, 2 × 3,25 m','Sede sul sedime finale; torrini provvisori sotto i viadotti'],bike:['ok','Aperta e protetta','Pista ciclabile da 2,00 m con delimitatori']},
+ cf:{name:'Viabilità definitiva',sp:['ok','Aperta, configurazione finale','Svincolo aperto'],bike:['ok','Aperto','Percorso definitivo di progetto']}
+};
+const CFG_T=[['c0','2000-01-01'],['c1','2027-02-13'],['c3','2027-04-20'],['c4','2027-05-10'],['c5','2027-05-30'],['c8a','2028-05-01'],['c8b','2028-06-16'],['c9','2028-07-11'],['cf','2029-06-26']].map(([k,s])=>[k,D(s)]);
+const cfgAt=t=>{let k='c0';for(const [c,s] of CFG_T){if(t>=s)k=c}return k};
+
+const EVENTS=[
+ ['2026-12-22','Consegna dei lavori','Allestimento del cantiere e operazioni preliminari; viabilità invariata.','sp'],
+ ['2027-02-13','Pista ciclabile protetta da 2,00 m','Iniziano rami e rotatorie fuori sede; ciclabile separata con delimitatori.','bike'],
+ ['2027-04-20','SP 253R a doppio senso su 6,00 m','Rotatoria Sud in esercizio; ciclabile sull\'allargamento provvisorio lato Nord; inizia la berlinese Sud lato strada.','sp',1],
+ ['2027-05-10','Ciclabile di nuovo sul percorso attuale','SP 253R sempre a doppio senso; inizia la berlinese Nord lato strada.','bike',1],
+ ['2027-05-30','SP 253R a doppio senso su 2 × 3,25 m','Marciapiede ciclopedonale da 1,10 m, bici a mano; iniziano le berlinesi esterne.','sp',1],
+ ['2027-10-01','Chiusura A14 dir. Ravenna','Traffico sulla carreggiata opposta attraverso i varchi dello spartitraffico, una corsia per senso.','a14'],
+ ['2028-03-04','Varo delle travi del ponte Sud','Fino all\'8 marzo: fermi notturni della SP 253R con movieri.','night'],
+ ['2028-04-29','Riapertura A14 dir. Ravenna','Rimossa la deviazione, entrambe le carreggiate tornano aperte.','a14'],
+ ['2028-05-01','Traffico spostato verso le pile lato Ravenna','Lavori all\'intradosso sulla metà lato Bologna.','sp',1],
+ ['2028-06-16','Traffico spostato verso le pile lato Bologna','Lavori all\'intradosso sulla metà lato Ravenna.','sp',1],
+ ['2028-07-11','SP 253R sul sedime finale: 2 × 3,25 m e ciclabile 2,00 m','Torrini provvisori sotto i viadotti.','sp',1],
+ ['2028-10-02','Chiusura A14 dir. Bologna','Traffico sulla carreggiata dir. Ravenna già allargata, una corsia per senso.','a14'],
+ ['2029-03-07','Varo delle travi del ponte Nord','Fino al 10 marzo: fermi notturni della SP 253R con movieri.','night'],
+ ['2029-04-30','Riapertura A14 dir. Bologna','Entrambe le carreggiate tornano aperte.','a14'],
+ ['2029-05-01','Possibili chiusure parziali notturne','Pavimentazioni, segnaletica e finiture della SP 253R.','night'],
+ ['2029-06-26','Viabilità definitiva e apertura dello svincolo','Rimossi i torrini, la SP 253R passa nella configurazione finale.','sp',1]
+].map(([s,t,d,k,n])=>({S:D(s),t,d,k,n:!!n}));
+const TAGS={sp:'SP 253R',bike:'Ciclabile',a14:'A14 dir.',night:'Notturno'};
+const nightTxt=n=>'Chiusura notturna della SP 253R fra il '+fmtDM(n-1)+' e il '+fmtDM(n);
+
+const CL={
+ S:{node:TREE.find(g=>g.cl==='S'),name:'dir. Ravenna',viab:'<b>A14 dir.</b> La carreggiata dir. Ravenna è chiusa; il traffico passa sulla carreggiata opposta attraverso i varchi dello spartitraffico (esistente lato Ravenna e provvisorio al km 15+440 lato Bologna), una corsia per senso. <b>SP 253R</b> viabilità garantita a doppio senso su due corsie da 3,25 m, con percorso ciclopedonale protetto; i mezzi d\'opera arrivano dalle rampe dello svincolo.'},
+ N:{node:TREE.find(g=>g.cl==='N'),name:'dir. Bologna',viab:'<b>A14 dir.</b> La carreggiata dir. Bologna è chiusa; il traffico passa sulla carreggiata dir. Ravenna, già allargata, attraverso i varchi dello spartitraffico, una corsia per senso. <b>SP 253R</b> viabilità garantita a doppio senso su due corsie da 3,25 m e pista ciclabile da 2,00 m protetta.'}
+};
+
+const DOCS=[
+ {id:'D01',name:'Cronoprogramma lavori C.3.1',kind:'Programmazione',rev:'rev. 2',date:'2026-05-20',area:'Trasversale',note:'Gantt di progetto, 930 giorni naturali e consecutivi dalla consegna.'},
+ {id:'D02',name:'Cronoprogramma chiusura ponte Sud',kind:'Programmazione',rev:'V3',date:'2026-11-23',area:'Sud',note:'Dettaglio delle lavorazioni a carreggiata dir. Ravenna chiusa, 01/10/2027 – 29/04/2028.'},
+ {id:'D03',name:'Cronoprogramma chiusure invernali A14 · tavola T.03',kind:'Programmazione',rev:'rev. 4',date:'2026-11-13',area:'Trasversale',note:'Chiusure SUD 2027-28 e NORD 2028-29 con sensibilità sui pali Ø1000.'},
+ {id:'D04',name:'Fasi di deviazione del traffico · tavola H.3',kind:'Viabilità',rev:'v7',date:'',area:'Trasversale',note:'Finestra di chiusura delle carreggiate A14 dir. dal 1° ottobre al 30 aprile.'},
+ {id:'D05',name:'Planimetria delle zone di jet grouting',kind:'Consolidamenti',rev:'rev. 1',date:'2026-11-13',area:'Trasversale',note:'Base tavola S.1.2; colonne Ø600 a tergo delle spalle esistenti.'},
+ {id:'D06',name:'Piano di sicurezza e coordinamento',kind:'Sicurezza',rev:'',date:'',area:'Trasversale',note:'Fasi di cantiere e gestione del traffico a base di gara.'}
+];
+let PHOTOS=[];
+
+/* ---------- stato ---------- */
+const realToday=Math.floor(Date.now()/DAY);
+const DEMO=D('2027-11-20');
+const inWork=realToday>=START-30&&realToday<=END+60;
+let t=inWork?realToday:DEMO, clKey='S', openMode='run';
+const OPEN={};
+const SMIN=D('2026-12-01'), SMAX=D('2029-08-31');
+const status=(S,E)=>t<S?'todo':t>E?'done':'run';
+const pctOf=(S,E)=>Math.max(0,Math.min(1,(t-S+1)/(E-S+1)));
+const daysTo=n=>{const d=n-t;if(d===0)return'oggi';if(d===1)return'domani';if(d<0)return'';if(d<60)return'tra '+d+' giorni';return'tra '+Math.round(d/30.4)+' mesi'};
+const runLeaves=()=>WORK.filter(n=>t>=n.S&&t<=n.E);
+const hasRun=n=>n.ch?n.ch.some(hasRun):(!n.ms&&t>=n.S&&t<=n.E);
+const areaSel=()=>$('#area').value;
+const areaOk=a=>areaSel()==='all'||a===areaSel();
+
+function a14State(){
+  if(t>=CR[0]&&t<=CR[1]) return {rav:['stop','Chiusa','Traffico dir. Ravenna deviato sulla carreggiata opposta'],bol:['warn','Aperta, una corsia per senso','Carreggiata condivisa con il traffico dir. Ravenna']};
+  if(t>=CB[0]&&t<=CB[1]) return {bol:['stop','Chiusa','Traffico dir. Bologna deviato sulla carreggiata dir. Ravenna già allargata'],rav:['warn','Aperta, una corsia per senso','Carreggiata condivisa con il traffico dir. Bologna']};
+  const nx=n=>t<n?'Prossima chiusura: '+fmt(n):'Nessuna chiusura prevista';
+  return {rav:['ok','Aperta',nx(CR[0])],bol:['ok','Aperta',nx(CB[0])]};
+}
+
+/* ---------- squadre e mezzi alla data ---------- */
+function teamState(tm){
+  const run=tm.acts.filter(n=>t>=n.S&&t<=n.E&&!/^Maturazione|Riserva/.test(n.n));
+  const areas=[...new Set(run.map(n=>n.area))];
+  const area=areas.length===1?areas[0]:areas.length?'Trasversale':(tm.id==='S1'?'Nord':tm.id==='S2'?'Sud':'Trasversale');
+  const mult=run.some(n=>DOUBLE.test(n.n))?2:1;
+  const future=tm.acts.some(n=>n.S>t), past=tm.acts.some(n=>n.E<t);
+  const st=run.length?'Presente':future?(past?'Fra due interventi':'Programmata'):(past?'Fase conclusa':'A chiamata');
+  const next=tm.acts.filter(n=>n.S>t).sort((a,b)=>a.S-b.S)[0];
+  return {run,area,present:run.length?tm.size*mult:0,squads:run.length?mult:0,st,next};
+}
+function equipState(m){
+  if(m.id==='M12'){for(const k of ['S','N']){const lv=WORK.filter(n=>n.cl===k&&/orrini|castelletti/.test(n.n));const a=Math.min(...lv.map(n=>n.S)),b=Math.max(...lv.map(n=>n.E));if(t>=a&&t<=b)return {st:'Operativo',area:k==='S'?'Sud':'Nord',act:'Impalcati sostenuti dai torrini provvisori'}}}
+  if(m.team==='*') return {st:t>=START&&t<=END?'Operativo':'Non in cantiere',area:'Trasversale',act:'Tutto il cantiere'};
+  const tm=TEAMS.find(x=>x.id===m.team), ts=teamState(tm);
+  const run=m.re?ts.run.filter(n=>m.re.test(n.n)):ts.run;
+  const fut=tm.acts.some(n=>n.S>t&&(!m.re||m.re.test(n.n)));
+  return {st:run.length?'Operativo':fut?'Programmato':'Smobilitato',area:run.length?ts.area:ts.area,act:run.length?run[0].n:'—',tm};
+}
+
+/* ---------- gantt ---------- */
+function monthHead(a,b,short,sticky){
+  let h=`<div class="grow head"><div class="lab"${sticky?'':' style="position:static"'}></div><div class="mhead">`;
+  const s=toDate(a);let y=s.getUTCFullYear(),m=s.getUTCMonth();const span=b-a+1;
+  while(true){const n=Math.round(Date.UTC(y,m,1)/DAY);if(n>b)break;const left=Math.max(0,(n-a)/span*100);
+    if(m===0||(n<=a&&m<11)) h+=`<span class="y" style="left:${left}%">${y}</span>`;
+    h+=`<span class="m" style="left:${left}%">${short?MESI[m].charAt(0).toUpperCase():MESI[m]}</span>`;m++;if(m>11){m=0;y++}}
+  return h+'</div></div>';
+}
+function vlines(a,b){const s=toDate(a);let y=s.getUTCFullYear(),m=s.getUTCMonth()+1;const span=b-a+1;let h='';
+  while(true){if(m>11){m=0;y++}const n=Math.round(Date.UTC(y,m,1)/DAY);if(n>b)break;h+=`<i style="left:${(n-a)/span*100}%"></i>`;m++}return h}
+const CARET='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 L7 5 L3 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function isOpen(n,mode){if(n.id in OPEN)return OPEN[n.id];if(mode==='all')return true;if(mode==='none')return false;return hasRun(n)}
+function treeGantt(el,nodes,a,b,mode,short){
+  const span=b-a+1,L=n=>Math.max(0,Math.min(100,(n-a)/span*100)),W=(S,E)=>Math.max(.25,(Math.min(E,b)-Math.max(S,a)+1)/span*100);
+  const vl=`<div class="vlines">${vlines(a,b)}</div>`;let h=monthHead(a,b,short,true);
+  const row=n=>{
+    const st=n.ms?(t>=n.S?'done':'todo'):status(n.S,n.E),grp=!!n.ch,op=grp&&isOpen(n,mode);
+    const cls=['grow','g'+Math.min(n.d-nodes[0].d,2),grp?'grp':'leaf',(!grp&&st==='run')?'run':''].join(' ');
+    let lab=grp?`<button class="tog" type="button" data-id="${n.id}" aria-expanded="${op}" aria-label="${op?'Chiudi':'Apri'} ${esc(n.n)}">${CARET}</button>`:'<span class="sp"></span>';
+    lab+=`<span>${esc(n.n)}${grp&&st==='run'?' <span class="gst">in corso</span>':''}${grp&&st==='done'?' <span class="gst ok">completata</span>':''}</span>`;
+    let bar;
+    if(n.ms) bar=`<div class="gb ms" style="left:${L(n.S)}%" title="${fmtS(n.S)}"></div>`;
+    else if(grp) bar=`<div class="gb sum ${n.cl?'cl':''}" style="left:${L(n.S)}%;width:${W(n.S,n.E)}%" title="${fmtS(n.S)} – ${fmtS(n.E)}"></div>`;
+    else bar=`<div class="gb lf ${n.cl?'cl':''} ${n.sh?'sh':''} ${st==='done'?'done':''}" style="left:${L(n.S)}%;width:${W(n.S,n.E)}%" title="${esc(n.n)}: ${fmtS(n.S)} – ${fmtS(n.E)}"></div>`;
+    h+=`<div class="${cls}" style="--d:${n.d-nodes[0].d}"><div class="lab">${lab}</div><div class="trk">${vl}${bar}</div></div>`;
+    if(op) n.ch.forEach(row);
+  };
+  nodes.forEach(row);
+  if(t>=a&&t<=b) h+=`<div class="gnow" style="--f:${L(t)/100}"></div>`;
+  el.innerHTML=h;
+}
+const MA=D('2026-12-01'),MB=D('2029-07-31');
+function renderMain(scroll){
+  const el=$('#mainGantt');treeGantt(el,TREE,MA,MB,openMode,true);$('#gDate').textContent=fmt(t);
+  if(scroll){const sc=$('#mainScroll');if(sc.scrollWidth>sc.clientWidth){const lw=parseFloat(getComputedStyle(sc).getPropertyValue('--lw'))||280,tw=el.scrollWidth-lw,f=(t-MA)/(MB-MA+1);sc.scrollLeft=Math.max(0,f*tw-(sc.clientWidth-lw)*.4)}}
+}
+$('#mainGantt').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;const n=ALL.find(x=>x.id===b.dataset.id);OPEN[n.id]=!isOpen(n,openMode);renderMain(false)});
+$('#clGantt').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;const n=ALL.find(x=>x.id===b.dataset.id);OPEN[n.id]=!isOpen(n,'all');renderClosure()});
+const resetOpen=m=>{for(const k in OPEN)delete OPEN[k];openMode=m;renderMain(true)};
+$('#gRun').onclick=()=>resetOpen('run');$('#gAll').onclick=()=>resetOpen('all');$('#gNone').onclick=()=>resetOpen('none');
+
+/* ---------- quadro generale ---------- */
+const TRI='<svg class="tri" viewBox="0 0 30 27" aria-hidden="true"><path d="M15 1 L29 26 H1 Z" fill="#fff" stroke="#C3352B" stroke-width="2.5" stroke-linejoin="round"/><rect x="13.6" y="9" width="2.8" height="9" rx="1" fill="#111"/><circle cx="15" cy="21.5" r="1.6" fill="#111"/></svg>';
+const MOON='<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9.5 1.2A6 6 0 1 0 12.8 9.6 5 5 0 0 1 9.5 1.2Z" fill="#F5C430"/></svg>';
+const kpi=(label,value,note)=>`<article class="card kpi"><div class="label">${label}</div><div class="value num">${value}</div><div class="muted">${note}</div></article>`;
+const pbar=(S,E,l)=>{const pc=pctOf(S,E);return `<div class="pbar"><i style="width:${(pc*100).toFixed(1)}%"></i></div><div class="barlab num"><span>${l?l[0]:fmtS(S)}</span><span>${Math.round(pc*100)}% · ${l?l[1]:fmtS(E)}</span></div>`};
+const runItem=(n,g)=>`<div><span class="rg">${esc(g)}</span><span class="rn">${esc(n.n)}</span>${pbar(n.S,n.E)}</div>`;
+
+function renderOverview(){
+  let al='';
+  for(const k of ['S','N']){const [a,b]=VARO[k];
+    if(t>=a&&t<=b) al=`<div class="alert" role="status">${TRI}<div><b>Fermi notturni sulla SP 253R</b>Dal ${fmtDM(a)} al ${fmt(b)} variamo le travi del ponte ${k==='S'?'Sud':'Nord'}: di notte la SP 253R è fermata per brevi periodi, con movieri. Di giorno viabilità garantita a doppio senso.</div></div>`;
+    else if(t<a&&a-t<=14) al=`<div class="alert" role="status">${TRI}<div><b>In arrivo: fermi notturni sulla SP 253R</b>Dal ${fmtDM(a)} al ${fmt(b)}, per il varo delle travi del ponte ${k==='S'?'Sud':'Nord'}.</div></div>`;}
+  if(!al){const nc=EVENTS.find(e=>e.n&&e.S>t&&e.S-t<=10);if(nc) al=`<div class="alert" role="status">${TRI}<div><b>${esc(nightTxt(nc.S))}</b>Cambio di viabilità sotto i viadotti: ${esc(nc.t.charAt(0).toLowerCase()+nc.t.slice(1))}. Di giorno la strada resta aperta.</div></div>`}
+  if(!al){for(const [a,lab,dir] of [[CR[0],'dir. Ravenna','Ravenna'],[CB[0],'dir. Bologna','Bologna']]) if(t<a&&a-t<=21) al=`<div class="alert" role="status">${TRI}<div><b>Dal ${fmtDM(a)} chiude l'A14 ${lab}</b>Il traffico diretto a ${dir} passerà sulla carreggiata opposta, con una corsia per senso di marcia.</div></div>`}
+  $('#alertBox').innerHTML=al;
+
+  const pc=Math.max(0,Math.min(1,(t-START)/(END-START)));
+  const done=WORK.filter(n=>n.E<t).length, rn=runLeaves().length;
+  const ts=TEAMS.map(teamState), pres=ts.reduce((s,x)=>s+x.present,0), sq=ts.filter(x=>x.present).length;
+  $('#kpis').innerHTML=kpi('Avanzamento programma',Math.round(pc*100)+'<small>%</small>',t<START?'Consegna lavori il '+fmt(START):t>END?'Lavori conclusi':'Giorno '+(t-START+1)+' di '+(END-START+1))
+    +kpi('Lavorazioni',rn+'<small> in corso</small>',done+' concluse su '+WORK.length)
+    +kpi('Personale presente',pres,'Addetti delle squadre attive')
+    +kpi('Squadre presenti',sq,'Su '+TEAMS.length+' squadre di commessa');
+
+  const run=PHASES.filter(p=>status(p.S,p.E)==='run');let h='';
+  const clRun=run.find(p=>p.cl);
+  if(clRun){const k=clRun.id==='cr'?'S':'N',rl=runLeaves().filter(n=>n.cl===k);
+    h+=`<article class="card now a14"><div class="heading" style="margin-bottom:6px"><div><div class="eyebrow">Lavori in corso · A14 dir.</div><h2 style="margin-top:6px">${esc(clRun.t)}</h2></div><span class="badge blue">${Math.round(pctOf(clRun.S,clRun.E)*100)}%</span></div>
+      ${pbar(clRun.S,clRun.E,['chiusura '+fmtS(clRun.S),'riapertura '+fmtS(clRun.E)])}
+      ${rl.length?`<div class="runlist">${rl.map(n=>runItem(n,n.p.n)).join('')}</div>`:'<p class="muted" style="margin-top:10px">Nessuna lavorazione in questo giorno (festivo o riserva).</p>'}
+      <div class="forU"><b>Per chi viaggia:</b> ${esc(clRun.u)}</div></article>`}
+  const spRun=run.filter(p=>!p.cl);
+  if(spRun.length){h+=`<article class="card now"><div class="eyebrow">Lavori in corso · SP 253R</div>`;
+    spRun.forEach((p,i)=>{h+=`${i?'<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">':''}<h3 style="margin-top:${i?0:8}px">${p.n?('Fase '+p.n+' – '):''}${esc(p.t)}</h3><p class="small" style="margin-top:4px">${esc(p.d)}</p>${pbar(p.S,p.E)}<div class="forU"><b>Per te:</b> ${esc(p.u)}</div>`});
+    h+=`</article>`}
+  const other=runLeaves().filter(n=>!n.cl);
+  if(other.length) h+=`<article class="card"><div class="heading" style="margin-bottom:0"><h2>Altre lavorazioni in corso</h2><span class="badge blue">${other.length}</span></div><div class="runlist">${other.map(n=>runItem(n,n.path.split(' > ').slice(-2).join(' · '))).join('')}</div></article>`;
+  if(!run.length&&!other.length){const nx=PHASES.find(p=>p.S>t);
+    h=`<article class="card now"><div class="eyebrow">${t<START?'Cantiere non ancora iniziato':(t>END?'Cantiere concluso':'Nessuna lavorazione in corso')}</div><h2 style="margin-top:6px">${t>END?'Svincolo aperto, viabilità definitiva':(nx?'Prossima fase: '+(nx.n&&!nx.cl?'Fase '+nx.n+' – ':'')+esc(nx.t):'')}</h2>${nx?`<p class="muted" style="margin-top:6px">Inizio previsto il ${fmt(nx.S)}.</p>`:''}</article>`}
+  else if(clRun&&!spRun.length) h+=`<article class="card now"><div class="eyebrow">SP 253R</div><p style="margin-top:6px"><b>Viabilità garantita:</b> la SP 253R resta aperta a doppio senso e il percorso ciclopedonale resta protetto.</p></article>`;
+  $('#nowBox').innerHTML=h;
+
+  const c=CFG[cfgAt(t)],a=a14State();
+  $('#cfgName').textContent=c.name;
+  const tile=(k,v)=>`<div class="st ${v[0]}"><span class="k">${k}</span><span class="v">${esc(v[1])}</span><span class="n">${esc(v[2])}</span></div>`;
+  $('#statusBox').innerHTML=tile('SP 253R',c.sp)+tile('Percorso ciclopedonale',c.bike)+tile('A14 dir. Ravenna',a.rav)+tile('A14 dir. Bologna',a.bol);
+
+  const up=EVENTS.filter(e=>e.S>t).slice(0,5),cur=EVENTS.filter(e=>e.S<=t).slice(-1)[0];
+  let eh=(cur&&t<=END+1)?evLi(cur,true):'';eh+=up.map(e=>evLi(e,false)).join('');
+  if(!up.length) eh+=`<li><span></span><span class="muted">Nessun altro cambio previsto: la viabilità è nella configurazione definitiva.</span></li>`;
+  $('#eventsBox').innerHTML=eh;
+
+  $('#pct').innerHTML=Math.round(pc*100)+'<small>%</small>';
+  $('#pctBadge').textContent=t<START?'Da iniziare':t>END?'Concluso':'In corso';
+  $('#pctNote').textContent=t<START?('Consegna lavori il '+fmt(START)):t>END?'Lavori conclusi':('Giorno '+(t-START+1)+' di '+(END-START+1)+' · fine prevista l\'8 luglio 2029');
+  const AX0=MA,AX1=D('2029-08-01'),span=AX1-AX0,L=n=>((n-AX0)/span*100).toFixed(2)+'%';
+  let tl=`<div class="track"><div class="fill" style="width:${((Math.min(Math.max(t,AX0),END)-AX0)/span*100).toFixed(2)}%"></div></div>`;
+  for(const [a2,b2] of [CR,CB]) tl+=`<div class="cl" style="left:${L(a2)};width:${((b2-a2)/span*100).toFixed(2)}%"></div>`;
+  for(const y of [2027,2028,2029]) tl+=`<span class="yr" style="left:${L(D(y+'-01-01'))}">${y}</span>`;
+  $('#tl').innerHTML=tl;
+  $('#kcount').innerHTML=`<div><b>${done}</b><span>lavorazioni concluse</span></div><div><b>${rn}</b><span>in corso</span></div><div><b>${WORK.length-done-rn}</b><span>da iniziare</span></div>`;
+}
+function evLi(e,past){const d=toDate(e.S);
+  return `<li><div class="cal num"><strong>${d.getUTCDate()}</strong>${MESI[d.getUTCMonth()]}<span>${d.getUTCFullYear()}</span></div>
+  <div><div class="when">${past?'In vigore dal '+fmtDM(e.S):daysTo(e.S)}</div><div class="t">${esc(e.t)}<span class="tag ${e.k}">${TAGS[e.k]}</span></div><div class="d">${esc(e.d)}</div>${e.n&&!past?`<div class="nightline">${MOON}${esc(nightTxt(e.S))}</div>`:''}</div></li>`}
+
+/* ---------- fasi ---------- */
+function renderFasi(){
+  const a=MA,b=MB,span=b-a+1,L=n=>((n-a)/span*100);
+  let h=monthHead(a,b,true,false);
+  const sh={pre:'Operazioni preliminari',f1:'Rotatorie fuori sede',f2:'Rotatoria e viabilità Sud',f3:'SP a 6,00 m, 1ª berlinese',f4:'Berlinese Nord',f5a:'SP a 6,50 m e berlinesi',f5b:'Berlinese lato rilevato',f6:'Scavi, rinforzi e pile',f7:'Pavimentazione provvisoria',f8:'Consolidamento intradosso',f9:'Sede stradale definitiva',f10:'Muro, finiture e viabilità finale'};
+  PHASES.forEach(p=>{const st=status(p.S,p.E);
+    h+=`<div class="grow"><div class="lab">${p.n&&!p.cl?'<b>'+p.n+'</b>':''}${esc(p.cl?p.t.split(' · ')[0]:sh[p.id])}</div><div class="trk"><div class="vlines">${vlines(a,b)}</div><div class="gb ${p.cl?'cl':''} ${st==='done'?'done':''}" style="left:${L(p.S)}%;width:${Math.max(.6,(p.E-p.S+1)/span*100)}%" title="${fmtS(p.S)} – ${fmtS(p.E)}"></div></div></div>`});
+  if(t>=a&&t<=b) h+=`<div class="gnow" style="left:calc(200px + (100% - 200px) * ${L(t)/100})"></div>`;
+  $('#spGantt').innerHTML=h;
+  $('#phList').innerHTML=PHASES.map(p=>{const st=status(p.S,p.E),lab={todo:'Programmata',run:'In corso · '+Math.round(pctOf(p.S,p.E)*100)+'%',done:'Completata'}[st];
+    return `<details class="ph" ${st==='run'?'open':''}><summary><span class="pn ${p.cl?'cl':''}">${p.n||'–'}</span><span><span class="pt">${esc(p.t)}</span><br><span class="pd num">${fmt(p.S)} – ${fmt(p.E)}</span></span><span class="badge ${st==='run'?'blue':st==='done'?'':'gray'}">${lab}</span></summary><div class="body"><p>${esc(p.d)}</p><div class="forU" style="margin-top:0"><b>Per te:</b> ${esc(p.u)}</div></div></details>`}).join('');
+}
+
+/* ---------- chiusure ---------- */
+function renderClosure(){
+  const c=CL[clKey],node=c.node;
+  $('#segS').setAttribute('aria-pressed',clKey==='S');$('#segN').setAttribute('aria-pressed',clKey==='N');
+  const st=t<node.S?'Programmata':t>node.E?'Conclusa':'In corso · '+Math.round(pctOf(node.S,node.E)*100)+'%';
+  $('#clKv').innerHTML=`<div><div class="k">Carreggiata chiusa</div><div class="v">${c.name}</div></div><div><div class="k">Chiusura</div><div class="v num">${fmt(node.S)}</div></div><div><div class="k">Riapertura</div><div class="v num">${fmt(node.E)}</div></div><div><div class="k">Stato</div><div class="v">${st}</div></div>`;
+  $('#clViab').innerHTML=c.viab;
+  treeGantt($('#clGantt'),node.ch,D(clKey==='S'?'2027-10-01':'2028-10-01'),D(clKey==='S'?'2028-04-30':'2029-04-30'),'all',false);
+}
+$('#segS').onclick=()=>{clKey='S';renderClosure()};$('#segN').onclick=()=>{clKey='N';renderClosure()};
+
+/* ---------- personale ---------- */
+const BADGE={Presente:'blue','Programmata':'gray','Fra due interventi':'warn','Fase conclusa':'','A chiamata':'gray'};
+function renderPeople(){
+  const rows=TEAMS.map(tm=>({tm,s:teamState(tm)})).filter(x=>areaOk(x.s.area));
+  const pres=rows.reduce((a,x)=>a+x.s.present,0);
+  const eq=EQUIP.map(m=>equipState(m)).filter(x=>x.st==='Operativo'&&areaOk(x.area)).length;
+  $('#peoplekpis').innerHTML=kpi('Presenze stimate',pres,'Alla data indicata')+kpi('Squadre presenti',rows.filter(x=>x.s.present).length,'Con personale in cantiere')+kpi('Squadre in elenco',rows.length,'Selezione corrente')+kpi('Mezzi operativi',eq,'Nelle aree selezionate');
+  rows.sort((a,b)=>(b.s.present>0)-(a.s.present>0));
+  $('#teams').innerHTML=rows.map(({tm,s})=>`<article class="card resource ${s.present?'':'off'}"><div class="heading" style="margin-bottom:10px"><span class="eyebrow">${tm.id} · ${esc(s.area)}</span><span class="badge ${BADGE[s.st]??''}">${esc(s.st)}</span></div><h2>${esc(tm.name)}</h2><p class="muted" style="margin-top:6px">${esc(tm.comp)}${s.squads>1?' · <b>2 squadre</b>':''}</p><div class="num" style="margin-top:8px">${s.present} <span class="muted">presenti</span></div>${s.run.length?`<ul>${s.run.slice(0,4).map(n=>`<li>${esc(n.n)} <span class="muted">· fino al ${fmtS(n.E)}</span></li>`).join('')}${s.run.length>4?`<li class="muted">e altre ${s.run.length-4}</li>`:''}</ul>`:s.next?`<p class="muted" style="margin-top:8px">Prossimo intervento: ${esc(s.next.n)} dal ${fmtS(s.next.S)}</p>`:''}</article>`).join('')||'<div class="empty">Nessuna squadra nell\'area selezionata.</div>';
+}
+/* ---------- mezzi ---------- */
+const EQB={Operativo:'blue',Programmato:'gray',Smobilitato:'','Non in cantiere':'gray'};
+function renderEquip(){
+  const rows=EQUIP.map(m=>({m,s:equipState(m)})).filter(x=>areaOk(x.s.area));
+  const op=rows.filter(x=>x.s.st==='Operativo').length;
+  $('#eqkpis').innerHTML=kpi('Mezzi operativi',op,'Alla data indicata')+kpi('Programmati',rows.filter(x=>x.s.st==='Programmato').length,'Ingresso in cantiere previsto')+kpi('Smobilitati',rows.filter(x=>x.s.st==='Smobilitato').length,'Lavorazioni concluse')+kpi('Parco mezzi',rows.length,'Selezione corrente');
+  $('#equipmentcount').textContent=op+' operativi su '+rows.length;
+  rows.sort((a,b)=>(b.s.st==='Operativo')-(a.s.st==='Operativo'));
+  $('#equipmenttable').innerHTML='<div class="tablewrap"><table><thead><tr><th>ID</th><th>Mezzo / attrezzatura</th><th>Area</th><th>Squadra</th><th>Lavorazione</th><th>Stato</th></tr></thead><tbody>'+rows.map(({m,s})=>`<tr><td>${m.id}</td><td><b>${esc(m.name)}</b></td><td>${esc(s.area)}</td><td>${m.team==='*'?'—':m.team}</td><td>${esc(s.act)}</td><td><span class="badge ${EQB[s.st]??''}">${esc(s.st)}</span></td></tr>`).join('')+'</tbody></table></div>';
+}
+/* ---------- documenti e foto ---------- */
+function renderDocs(){
+  $('#doclist').innerHTML=DOCS.filter(d=>areaOk(d.area)||d.area==='Trasversale').map(d=>`<div class="doc"><div><b>${esc(d.name)}</b><p class="muted">${esc(d.kind)}${d.rev?' · '+esc(d.rev):''}${d.date?' · '+fmt(D(d.date)):''}</p></div><button class="btn" type="button" data-doc="${d.id}">Scheda</button></div>`).join('');
+  renderPhotos();
+}
+function renderPhotos(){
+  const ph=PHOTOS.filter(p=>areaOk(p.area));
+  $('#photos').innerHTML=ph.length?ph.map(p=>`<article class="card"><div class="photo"><img loading="lazy" src="${esc(p.url)}" alt="${esc(p.caption)}"></div><h3>${esc(p.caption)}</h3><span class="muted">${esc(p.area)} · ${fmt(p.date)}</span></article>`).join('')
+   :['Fronte Nord','Fronte Sud','Lavorazioni e controlli'].map(x=>`<article class="card"><div class="photo"><span style="font-size:28px" aria-hidden="true">▧</span><b>${x}</b><span>Nessuna fotografia caricata</span></div><p class="muted">Inserire foto reali, datate e riferite all’area. Le foto locali restano solo nella sessione corrente.</p></article>`).join('');
+}
+$('#addphotos').onclick=()=>$('#photosinput').click();
+$('#photosinput').onchange=e=>{for(const f of e.target.files){if(!f.type.startsWith('image/'))continue;PHOTOS.push({caption:f.name,area:areaSel()==='all'?'Trasversale':areaSel(),date:t,url:URL.createObjectURL(f)})}e.target.value='';renderPhotos()};
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-page]');if(p)go(p.dataset.page);
+  const d=e.target.closest('[data-doc]');if(d){const x=DOCS.find(y=>y.id===d.dataset.doc);$('#detailcontent').innerHTML=`<h2>${esc(x.name)}</h2><p class="muted" style="margin-top:6px">${esc(x.kind)}${x.rev?' · '+esc(x.rev):''}${x.date?' · '+fmt(D(x.date)):''}</p><p style="margin-top:12px">${esc(x.note)}</p><div class="notice">Nessun file allegato. Il documento è consultabile sulla piattaforma di commessa.</div>`;$('#detail').showModal()}
+});
+document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* ---------- monitoraggio ambientale (scenario simulato dal cronoprogramma) ---------- */
+const ENV_ST=[{id:'C1',name:'Abitazione di via Vecchia Albergone',short:'C1 · via Vecchia Albergone',bear:200,near:1,col:'#1265bd'},
+              {id:'C2',name:'Lato coltivazioni a nord',short:'C2 · coltivazioni a nord',bear:10,near:.7,col:'#0f8a5f'}];
+const TH={pm10:{att:50,all:75,u:'µg/m³',lab:'PM10'},pm25:{att:30,all:45,u:'µg/m³',lab:'PM2,5'},db:{att:65,all:70,u:'dB(A)',lab:'Rumore'}};
+const rnd=(...k)=>{let h=2166136261;for(const x of k){h^=Math.floor(x*1000)>>>0;h=Math.imul(h,16777619)>>>0;h^=h>>>13}return (h>>>0)/4294967296};
+const DUST=[[/Demolizion|Rimozione barriere|fresatura/,1],[/Scavi|Scavo|Sterro|Rilevati|Rinterro|rinterro/,.9],[/Pali|Perforazioni|Micropali|Berlines|Iniezioni|miscelazione/,.5],[/avimentazion|Potenziamento/,.35]];
+const NOISE=[[/Demolizion|Rimozione barriere|fresatura/,1],[/Pali|Perforazioni|Micropali|Berlines|Iniezioni/,.9],[/Varo|Sollevamento|Abbassamento/,.6],[/Scavi|Scavo|Sterro|Rilevati|avimentazion/,.6]];
+const wOf=(tab,n)=>{for(const [re,w] of tab) if(re.test(n.n)) return w; return .12};
+function envDay(day){
+  const run=WORK.filter(n=>day>=n.S&&day<=n.E&&!/^Maturazione|Riserva/.test(n.n));
+  const dust=Math.min(1.5,run.reduce((a,n)=>a+wOf(DUST,n),0)), noise=Math.min(1.6,run.reduce((a,n)=>Math.max(a,wOf(NOISE,n)),0)+run.length*.03);
+  const top=run.slice().sort((a,b)=>wOf(DUST,b)-wOf(DUST,a))[0];
+  const topN=run.slice().sort((a,b)=>wOf(NOISE,b)-wOf(NOISE,a))[0];
+  const dow=toDate(day).getUTCDay(), work=dow!==0&&run.length>0&&day>=START&&day<=END;
+  const doy=(day-D(toDate(day).getUTCFullYear()+'-01-01'));
+  const bg=21+9*Math.cos(2*Math.PI*(doy-15)/365)+(rnd(day,1)-.5)*10;
+  const wdir=rnd(day,2)*360, wsp=.8+rnd(day,3)*3.2;
+  const night=(VARO.S[0]<=day&&day<=VARO.S[1])||(VARO.N[0]<=day&&day<=VARO.N[1]);
+  const out={hours:[],run,top,topN,work,wind:[]};
+  const state=ENV_ST.map(()=>({mit:0,stop:0,nmit:0}));
+  for(let h=0;h<24;h++){
+    const dir=(wdir+Math.sin((h+rnd(day,4)*6)/3.8)*35+360)%360, sp=Math.max(.3,wsp*(.6+.7*Math.max(0,Math.sin((h-7)/24*2*Math.PI)))+ (rnd(day,h,5)-.5)*.6);
+    out.wind.push({dir,sp});
+    const diur=1+.25*Math.cos((h-8)/24*2*Math.PI)+.15*Math.cos((h-20)/12*Math.PI);
+    const active=work&&h>=8&&h<17, act2=night&&(h>=22||h<5);
+    const row={h,dir,sp,st:[]};
+    ENV_ST.forEach((s,i)=>{
+      const ang=((dir+180-s.bear+540)%360)-180, down=Math.pow(Math.max(0,Math.cos(ang*Math.PI/180)),1.5);
+      const disp=sp<1?1.3:sp>4?.6:1;
+      const S=state[i];
+      const base=bg*diur*(1+(rnd(day,h,i,6)-.5)*.16);
+      let c=active?dust*(4+24*down)*disp*s.near*(.75+.5*rnd(day,h,i,9)):0;
+      if(S.stop>0){c=0;S.stop--} else if(S.mit>0){c*=.45}
+      const pm10=base+c, pm25=base*.62+c*.28;
+      const lb=44+6*Math.max(0,Math.sin((h-5)/24*2*Math.PI))+(rnd(day,h,i,7)-.5)*3;
+      const lc=active?(51+8*noise)*(i===0?1:.94)+(rnd(day,h,i,8)-.5)*5-(S.nmit?4:0):act2?(52+4*rnd(day,h,i))*(i===0?1:.95):0;
+      const db=lc?10*Math.log10(Math.pow(10,lb/10)+Math.pow(10,lc/10)):lb;
+      let lev='ok';
+      if(pm10>=TH.pm10.all||pm25>=TH.pm25.all||db>=TH.db.all) lev='all'; else if(pm10>=TH.pm10.att||pm25>=TH.pm25.att||db>=TH.db.att) lev='att';
+      const cause=c>0&&(pm10>=TH.pm10.att||pm25>=TH.pm25.att)?'pm':(lc&&db>=TH.db.att?'db':'');
+      if(lev==='att'&&cause==='pm') S.mit=1;
+      if(lev==='att'&&cause==='db') S.nmit=1;
+      if(lev==='all'&&cause){S.stop=2;S.mit=1}
+      row.st.push({pm10,pm25,db,lev,cause,c});
+    });
+    out.hours.push(row);
+  }
+  return out;
+}
+const envCache=new Map();
+const envGet=d=>{if(!envCache.has(d))envCache.set(d,envDay(d));return envCache.get(d)};
+const DIRS=['N','NE','E','SE','S','SO','O','NO'];
+const dirName=a=>DIRS[Math.round(((a%360)+360)%360/45)%8];
+const f0=x=>Math.round(x).toLocaleString('it-IT'), f1=x=>x.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
+
+function envChart(el,day,key,th,ymin,ymax){
+  const W=560,H=230,L=40,R=86,T=12,B=28,w=W-L-R,h=H-T-B;
+  const X=i=>L+i/23*w, Y=v=>T+h-(Math.min(Math.max(v,ymin),ymax)-ymin)/(ymax-ymin)*h;
+  const step=(ymax-ymin)>40?20:10;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${th.lab} orario alle due centraline">`;
+  for(let v=Math.ceil(ymin/step)*step;v<=ymax;v+=step) s+=`<line x1="${L}" x2="${L+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="#edf0f4"/><text x="${L-6}" y="${Y(v)+3}" text-anchor="end" font-size="10" fill="#718197">${v}</text>`;
+  for(const hh of [0,6,12,18,23]) s+=`<text x="${X(hh)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#718197">${String(hh).padStart(2,'0')}:00</text>`;
+  if(day.work) s+=`<rect x="${X(8)}" y="${T}" width="${X(17)-X(8)}" height="${h}" fill="#f4f8fd"/><text x="${X(8)+4}" y="${T+11}" font-size="9" fill="#8a97a6">orario di lavoro</text>`;
+  for(const [k,col,lab] of [['att','#b07a00','attenzione'],['all','#C3352B','allarme']]) s+=`<line x1="${L}" x2="${L+w}" y1="${Y(th[k])}" y2="${Y(th[k])}" stroke="${col}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${L+w+6}" y="${Y(th[k])+3}" font-size="10" fill="${col}">${lab} ${th[k]}</text>`;
+  const ends=[];
+  ENV_ST.forEach((st,i)=>{
+    const pts=day.hours.map((r,j)=>X(j)+','+Y(r.st[i][key])).join(' ');
+    s+=`<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="${st.col}" stroke-width="2" stroke-linejoin="round"/>`;
+    day.hours.forEach((r,j)=>{if(r.st[i].lev!=='ok'&&((key==='db'&&r.st[i].db>=th.att)||(key!=='db'&&r.st[i][key]>=th.att))) s+=`<circle cx="${X(j)}" cy="${Y(r.st[i][key])}" r="4" fill="${st.col}" stroke="#fff" stroke-width="2"/>`});
+    ends.push({y:Y(day.hours[23].st[i][key]),id:st.id});
+  });
+  ends.sort((a,b)=>a.y-b.y); if(ends.length===2&&ends[1].y-ends[0].y<12) ends[1].y=ends[0].y+12;
+  ends.forEach(e=>s+=`<text x="${L+w+6}" y="${e.y+3}" font-size="10" font-weight="bold" fill="#494949">${e.id}</text>`);
+  s+=`<line class="xh" x1="0" x2="0" y1="${T}" y2="${T+h}" stroke="#9aa6b4" stroke-width="1" style="display:none"/><rect class="hit" x="${L}" y="${T}" width="${w}" height="${h}" fill="transparent"/></svg><div class="tip"></div>`;
+  el.innerHTML=s;
+  const svg=el.querySelector('svg'),tip=el.querySelector('.tip'),xh=el.querySelector('.xh');
+  const move=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;const j=Math.max(0,Math.min(23,Math.round((px-L)/w*23)));
+    xh.setAttribute('x1',X(j));xh.setAttribute('x2',X(j));xh.style.display='';
+    const row=day.hours[j];
+    tip.innerHTML=`<b>${String(j).padStart(2,'0')}:00</b> · vento ${dirName(row.dir)} ${f1(row.sp)} m/s<br>`+ENV_ST.map((st,i)=>`<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${st.col};margin-right:5px"></span>${st.id}: <b>${key==='db'?f1(row.st[i][key]):f0(row.st[i][key])}</b> ${th.u}`).join('<br>');
+    tip.style.display='block';const tx=X(j)/W*r.width;tip.style.left=Math.min(r.width-160,Math.max(0,tx+10))+'px';tip.style.top='8px'};
+  const hit=el.querySelector('.hit');hit.addEventListener('mousemove',move);hit.addEventListener('mouseleave',()=>{tip.style.display='none';xh.style.display='none'});
+}
+function envMap(day){
+  const hh=day.work?11:12, wd=day.wind[hh], a=(wd.dir+180)%360;
+  const cx=200,cy=120;
+  let s=`<svg viewBox="0 0 400 240" role="img" aria-label="Schema delle centraline e direzione del vento"><rect width="400" height="240" fill="#f4f8fc" rx="4"/>
+  <path d="M0 150 L400 90" stroke="#d3dce6" stroke-width="26"/><text x="14" y="168" font-size="11" fill="#053463">SP 253R</text>
+  <path d="M140 0 L260 240" stroke="#bccbd9" stroke-width="22"/><text x="268" y="230" font-size="11" fill="#053463">A14 dir.</text>
+  <rect x="${cx-34}" y="${cy-22}" width="68" height="44" rx="4" fill="#F2B705" opacity=".85"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">cantiere</text>
+  <text x="380" y="20" text-anchor="end" font-size="11" font-weight="bold" fill="#053463">N ↑</text>`;
+  const pos={C1:[118,206],C2:[230,30]};
+  ENV_ST.forEach(st=>{const [x,y]=pos[st.id];s+=`<circle cx="${x}" cy="${y}" r="10" fill="${st.col}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">${st.id}</text><text x="${x+(st.id==='C1'?-14:16)}" y="${y+(st.id==='C1'?24:4)}" ${st.id==='C1'?'':''} font-size="10" fill="#494949">${st.id==='C1'?'abitazione via Vecchia Albergone':'coltivazioni a nord'}</text>`});
+  s+=`<g transform="translate(330 170)"><circle r="34" fill="#fff" stroke="#dfe5ec"/><g transform="rotate(${a})"><path d="M0 -26 L7 6 L0 0 L-7 6 Z" fill="#053463"/><line x1="0" y1="0" x2="0" y2="24" stroke="#053463" stroke-width="2"/></g><text y="50" text-anchor="middle" font-size="10" fill="#494949">anemometro</text></g></svg>`;
+  return s+`<p class="small" style="margin-top:8px">Alle ${String(hh).padStart(2,'0')}:00 vento da <b>${dirName(wd.dir)}</b> a <b>${f1(wd.sp)} m/s</b>: le polveri vanno verso ${dirName(a)}.</p>`;
+}
+function renderEnv(){
+  const live=t>=START&&t<=END+30;
+  const day=envGet(t);
+  if(!live){
+    $('#envState0').innerHTML=`<article class="card" style="margin-bottom:20px"><h2>${t<START?'Centraline non ancora installate':'Monitoraggio concluso'}</h2><p class="muted" style="margin-top:6px">${t<START?'Le centraline entrano in funzione con la consegna dei lavori, il '+fmt(START)+'. Sposta la data in alto per vedere i dati di un giorno di cantiere.':'Le centraline sono state rimosse a fine lavori.'}</p></article>`;
+    ['#envState','#envKpis','#chPM','#chDB','#legPM','#legDB','#envEvents','#envTable'].forEach(x=>$(x).innerHTML='');$('#envEvBadge').textContent='';$('#envMap').innerHTML=envMap(day);return;
+  }
+  $('#envState0').innerHTML='';
+  $('#envMap').innerHTML=envMap(day);
+  const pill=l=>l==='all'?'<span class="stpill all">▲ Allarme</span>':l==='att'?'<span class="stpill att">● Attenzione</span>':'<span class="stpill ok">✓ Regolare</span>';
+  $('#envState').innerHTML='<div class="envst">'+ENV_ST.map((st,i)=>{
+    const hs=day.hours.map(r=>r.st[i]);const lev=hs.some(x=>x.lev==='all')?'all':hs.some(x=>x.lev==='att')?'att':'ok';
+    const m=k=>hs.reduce((a,x)=>a+x[k],0)/24, dbd=10*Math.log10(hs.slice(6,22).reduce((a,x)=>a+Math.pow(10,x.db/10),0)/16);
+    const nAtt=hs.filter(x=>x.lev!=='ok').length;
+    return `<article class="card" style="border-top:3px solid ${st.col}"><div class="heading" style="margin-bottom:0"><div><div class="eyebrow">Centralina ${st.id}</div><h2 style="margin-top:6px">${esc(st.name)}</h2></div>${pill(lev)}</div>
+    <div class="meas num"><div><span>PM10 media giorno</span><b>${f0(m('pm10'))}</b><span class="u">µg/m³ · max ${f0(Math.max(...hs.map(x=>x.pm10)))}</span></div><div><span>PM2,5 media giorno</span><b>${f0(m('pm25'))}</b><span class="u">µg/m³</span></div><div><span>Rumore diurno</span><b>${f1(dbd)}</b><span class="u">dB(A) LAeq 6–22</span></div></div>
+    <p class="muted" style="margin-top:10px">${nAtt?nAtt+(nAtt===1?' ora':' ore')+' oltre la soglia di attenzione nel giorno indicato.':'Nessun superamento di soglia nel giorno indicato.'}</p></article>`}).join('')+'</div>';
+  // ultimi 14 giorni
+  const evs=[];let nAtt=0,nAll=0;
+  for(let d=Math.max(START,t-13);d<=t;d++){const dd=envGet(d);
+    ENV_ST.forEach((st,i)=>{let open=null;
+      dd.hours.forEach((r,j)=>{const x=r.st[i];
+        if(x.lev!=='ok'&&!open){open={d,h:j,st,lev:x.lev,x,cause:x.cause};if(x.lev==='att')nAtt++;else nAll++}
+        else if(open&&x.lev==='all'&&open.lev==='att'){open.lev='all';open.x=x;nAll++}
+        if(open&&(x.lev==='ok'||j===23)){open.end=j;evs.push(open);open=null}
+      })});}
+  const wv=day.wind.slice(8,17), wm=wv.reduce((a,x)=>a+x.sp,0)/wv.length;
+  $('#envKpis').innerHTML=kpi('Avvisi di attenzione',nAtt,'Ultimi 14 giorni, entrambe le centraline')+kpi('Allarmi',nAll,nAll?'Lavorazioni sospese fino al rientro':'Nessuna sospensione')+kpi('Vento medio',f1(wm)+'<small> m/s</small>','In orario di lavoro, da '+dirName(day.wind[12].dir))+kpi('Lavorazione più polverosa',day.work&&day.top?'<small style="font-size:15px;line-height:1.3;display:block">'+esc(day.top.n)+'</small>':'—',day.work?'In corso nel giorno indicato':'Nessuna lavorazione nel giorno indicato');
+  envChart($('#chPM'),day,'pm10',TH.pm10,0,100);
+  envChart($('#chDB'),day,'db',TH.db,35,80);
+  const leg=th=>ENV_ST.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.short)}</span>`).join('')+`<span><i class="dash" style="border-color:#b07a00"></i>soglia di attenzione ${th.att} ${th.u}</span><span><i class="dash" style="border-color:#C3352B"></i>soglia di allarme ${th.all} ${th.u}</span>`;
+  $('#legPM').innerHTML=leg(TH.pm10)+'<span>PM2,5: attenzione '+TH.pm25.att+', allarme '+TH.pm25.all+' µg/m³</span>';
+  $('#legDB').innerHTML=leg(TH.db);
+  $('#envEvBadge').textContent=evs.length?evs.length+' episodi':'Nessun superamento';$('#envEvBadge').className='badge '+(nAll?'warn':evs.length?'blue':'');
+  evs.sort((a,b)=>b.d-a.d||b.h-a.h);
+  const actOf=e=>{const dd=envGet(e.d),pm=e.cause!=='db',w=pm?dd.top:dd.topN;const lav=w?w.n:'lavorazione in corso';
+    if(e.lev==='all') return `Lavorazione sospesa: <b>${esc(lav)}</b>, ripresa alle ${String(Math.min(23,e.end)).padStart(2,'0')}:00 al rientro dei valori`;
+    return pm?`Avviso a direttore di cantiere e referente ambientale · bagnatura aumentata (${esc(lav)})`:`Avviso a direttore di cantiere e referente ambientale · lavorazione modificata (${esc(lav)})`};
+  $('#envEvents').innerHTML=evs.length?'<div class="tablewrap"><table><thead><tr><th>Data e ora</th><th>Centralina</th><th>Parametro</th><th>Valore</th><th>Soglia</th><th>Intervento</th></tr></thead><tbody>'+evs.slice(0,12).map(e=>{
+    const pm=e.cause!=='db',k=pm?(e.x.pm10>=TH.pm10.att?'pm10':'pm25'):'db',th=TH[k];
+    return `<tr><td class="num">${fmtS(e.d)} ${String(e.h).padStart(2,'0')}:00</td><td>${e.st.id}</td><td>${th.lab}</td><td class="num"><b>${k==='db'?f1(e.x[k]):f0(e.x[k])}</b> ${th.u}</td><td>${e.lev==='all'?'<span class="stpill all">▲ Allarme</span>':'<span class="stpill att">● Attenzione</span>'}</td><td>${actOf(e)}</td></tr>`}).join('')+'</tbody></table></div>'
+    :'<p class="muted">Nessun superamento delle soglie negli ultimi 14 giorni.</p>';
+  $('#envTable').innerHTML='<div class="tablewrap"><table><thead><tr><th>Ora</th><th>Vento</th>'+ENV_ST.map(s=>`<th>${s.id} PM10</th><th>${s.id} PM2,5</th><th>${s.id} dB(A)</th>`).join('')+'</tr></thead><tbody>'+day.hours.map(r=>`<tr class="num"><td>${String(r.h).padStart(2,'0')}:00</td><td>${dirName(r.dir)} ${f1(r.sp)} m/s</td>`+r.st.map(x=>`<td>${f0(x.pm10)}</td><td>${f0(x.pm25)}</td><td>${f1(x.db)}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+
+/* ---------- navigazione ---------- */
+const PAGES=['overview','fasi','chiusure','resources','equipment','documents','ambiente','info'];
+function go(id){if(!PAGES.includes(id))id='overview';
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('nav.side button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  if(location.hash.slice(1)!==id) location.hash=id;
+  if(id==='overview') renderMain(true);
+}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* ---------- controlli data ---------- */
+const slider=$('#slider');slider.min=0;slider.max=SMAX-SMIN;
+const JUMPS=[['Consegna lavori','2026-12-22'],['Rotatorie','2027-03-15'],['Fase 3','2027-04-25'],['Fase 5a','2027-06-05'],['Fondazioni pile','2027-08-05'],['Chiusura Sud','2027-11-20'],['Varo ponte Sud','2028-03-05'],['Fase 8','2028-05-20'],['Fase 9','2028-08-20'],['Chiusura Nord','2028-12-10'],['Fase 10','2029-06-01'],['Fine lavori','2029-07-10']];
+$('#jumps').innerHTML=JUMPS.map(([l,d])=>`<button class="chip" type="button" data-d="${d}">${l}</button>`).join('');
+$('#jumps').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){stop();setT(D(b.dataset.d))}});
+function setT(n){t=Math.max(SMIN,Math.min(SMAX,n));render()}
+slider.addEventListener('input',()=>{stop();setT(SMIN+Number(slider.value))});
+$('#bPrev').onclick=()=>{stop();setT(t-7)};$('#bNext').onclick=()=>{stop();setT(t+7)};
+$('#bToday').onclick=()=>{stop();setT(inWork?realToday:DEMO)};
+if(!inWork) $('#bToday').textContent='Data di esempio';
+$('#area').onchange=()=>{renderPeople();renderEquip();renderDocs()};
+let timer=null;const bPlay=$('#bPlay');
+function stop(){if(timer){clearInterval(timer);timer=null;bPlay.textContent='Riproduci'}}
+bPlay.onclick=()=>{if(timer){stop();return}if(t>=SMAX-7)t=SMIN;bPlay.textContent='Pausa';
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  timer=setInterval(()=>{if(t>=SMAX){stop();return}setT(t+(reduce?14:4))},reduce?400:120)};
+
+function render(){
+  slider.value=t-SMIN;
+  $('#dateLabel').textContent=fmt(t,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const b=$('#dateBadge');if(t===realToday){b.textContent='Oggi';b.className='dbadge real'}else{b.textContent='Data simulata';b.className='dbadge'}
+  $('#demobanner').innerHTML=`<b>SCENARIO DIMOSTRATIVO</b> · Situazione al ${fmt(t)} ricavata dal cronoprogramma dei lavori: avanzamento, squadre e mezzi sono quelli previsti dal programma, non consuntivi di cantiere. Per il tempo reale collegare una fonte autorizzata.`;
+  for(const k in OPEN) delete OPEN[k];
+  renderMain(true);renderOverview();renderFasi();
+  if(t>CR[1]&&clKey==='S')clKey='N';else if(t<CB[0]-60&&clKey==='N')clKey='S';
+  renderClosure();renderPeople();renderEquip();renderDocs();renderEnv();
+}
+render();go(location.hash.slice(1)||'overview');
+})();
+
+</script>
+</body>
+</html>
